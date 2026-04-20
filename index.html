@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Campaign Strategy ⟢ Amit Pandit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,0,600;9..144,0,700;9..144,0,800;9..144,1,300;9..144,1,400;9..144,1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        #0a0612;
+    --bg-2:      #14101f;
+    --bg-3:      #1d1730;
+    --bg-elev:   #261f3e;
+    --line:      #2e2546;
+    --line-2:    #44375f;
+    --line-3:    #5a4a7a;
+    --ink:       #faf3e4;
+    --ink-2:     #d8ccb8;
+    --ink-3:     #a39880;
+    --ink-4:     #6b6280;
+    --brass:     #e8b85a;
+    --brass-hi:  #ffd47a;
+    --brass-lo:  #b8862e;
+    --sage:      #95c08a;
+    --terra:     #ec8a64;
+    --plum:      #c79bd9;
+    --indigo:    #8fa6e0;
+    --rose:      #e09abf;
+    --cyan:      #7fd6d0;
+    --p1: #e8b85a; --p2: #c79bd9; --p3: #95c08a; --p4: #8fa6e0; --p5: #ec8a64; --pc: #e09abf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: var(--brass); color: var(--bg); }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; line-height: 1.55; overflow-x: hidden; }
+  body { min-height: 100vh; position: relative; }
+
+  .bg-canvas { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--bg); }
+  .bg-orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.35; z-index: -1; pointer-events: none; animation: orb-drift 20s ease-in-out infinite; }
+  .bg-orb.o1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(232,184,90,0.5), transparent 70%); top: -10%; left: -10%; animation-duration: 25s; }
+  .bg-orb.o2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(199,155,217,0.4), transparent 70%); top: 40%; right: -15%; animation-duration: 30s; animation-delay: -8s; }
+  .bg-orb.o3 { width: 450px; height: 450px; background: radial-gradient(circle, rgba(143,166,224,0.35), transparent 70%); bottom: -10%; left: 30%; animation-duration: 35s; animation-delay: -15s; }
+  .bg-orb.o4 { width: 380px; height: 380px; background: radial-gradient(circle, rgba(149,192,138,0.3), transparent 70%); top: 20%; left: 50%; animation-duration: 28s; animation-delay: -5s; }
+  @keyframes orb-drift { 0%, 100% { transform: translate(0, 0) scale(1); } 25% { transform: translate(80px, -60px) scale(1.1); } 50% { transform: translate(-40px, 100px) scale(0.95); } 75% { transform: translate(-90px, -40px) scale(1.05); } }
+
+  .grain { position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0.04; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+  .cursor-glow { position: fixed; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(232,184,90,0.08), transparent 70%); pointer-events: none; z-index: 1; transform: translate(-50%, -50%); transition: opacity 0.3s; mix-blend-mode: screen; }
+
+  .serif { font-family: 'Fraunces', serif; font-weight: 400; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(10,6,18,0.7); backdrop-filter: blur(24px) saturate(180%); border-bottom: 1px solid var(--line); transition: padding 0.3s ease; }
+  .topbar.scrolled { background: rgba(10,6,18,0.92); border-bottom-color: var(--line-2); }
+  .topbar-inner { max-width: 1360px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: baseline; gap: 18px; }
+  .brand-mark { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 500; letter-spacing: -0.025em; color: var(--ink); position: relative; }
+  .brand-mark em { color: var(--brass); font-style: italic; font-weight: 400; background: linear-gradient(120deg, var(--brass) 0%, var(--brass-hi) 50%, var(--brass) 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 4s linear infinite; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .brand-divider { width: 1px; height: 18px; background: var(--line-2); }
+  .brand-meta { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+  .nav-tabs { display: flex; gap: 0; background: var(--bg-2); border: 1px solid var(--line); border-radius: 4px; padding: 3px; position: relative; }
+  .nav-tab { background: transparent; border: 0; color: var(--ink-3); padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: color 0.3s; border-radius: 2px; font-weight: 500; position: relative; z-index: 2; }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: var(--bg); }
+  .nav-indicator { position: absolute; top: 3px; bottom: 3px; background: var(--brass); border-radius: 2px; transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1); z-index: 1; box-shadow: 0 0 20px rgba(232,184,90,0.4); }
+  .topbar-time { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); letter-spacing: 0.06em; display: flex; align-items: center; gap: 8px; }
+  .topbar-time::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 8px var(--sage); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+
+  .container { max-width: 1360px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
+  .view { display: none; padding: 64px 0 140px; }
+  .view.active { display: block; animation: viewIn 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--line); margin-bottom: 72px; position: relative; }
+  .hero-bignum { position: absolute; top: 24px; right: 0; pointer-events: none; font-family: 'Fraunces', serif; font-size: clamp(120px, 18vw, 240px); color: transparent; -webkit-text-stroke: 1px var(--line-2); font-weight: 200; line-height: 1; letter-spacing: -0.05em; font-style: italic; opacity: 0.5; animation: floatNum 8s ease-in-out infinite; }
+  @keyframes floatNum { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(-1deg); } }
+  .hero-eyebrow { display: flex; align-items: center; gap: 16px; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 32px; font-weight: 500; opacity: 0; animation: fadeUp 0.8s 0.1s ease forwards; }
+  .hero-eyebrow::before { content: ''; height: 1px; background: var(--brass); flex: 0 0 40px; animation: lineGrow 1s 0.3s ease forwards; transform-origin: left; transform: scaleX(0); }
+  .hero-eyebrow::after { content: ''; height: 1px; background: var(--line-2); flex: 1; }
+  @keyframes lineGrow { to { transform: scaleX(1); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-title { font-family: 'Fraunces', serif; font-size: clamp(52px, 7vw, 92px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 400; max-width: 1100px; color: var(--ink); }
+  .hero-title .word { display: inline-block; opacity: 0; transform: translateY(40px); animation: wordIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  @keyframes wordIn { to { opacity: 1; transform: translateY(0); } }
+  .hero-title em { font-style: italic; font-weight: 300; position: relative; background: linear-gradient(120deg, var(--brass) 0%, var(--brass-hi) 30%, var(--rose) 60%, var(--brass) 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 6s linear infinite; }
+  .hero-sub { margin-top: 36px; max-width: 700px; font-size: 17px; color: var(--ink-2); line-height: 1.7; font-weight: 300; opacity: 0; animation: fadeUp 0.8s 0.9s ease forwards; }
+  .hero-meta { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); opacity: 0; animation: fadeUp 0.8s 1.1s ease forwards; }
+  .hero-meta-item { padding: 28px 28px 0 0; border-right: 1px solid var(--line); transition: transform 0.3s; }
+  .hero-meta-item:hover { transform: translateY(-4px); }
+  .hero-meta-item:first-child { padding-left: 0; }
+  .hero-meta-item:last-child { border-right: 0; padding-left: 28px; padding-right: 0; }
+  .hero-meta-item:not(:first-child):not(:last-child) { padding-left: 28px; }
+  .hero-meta-label { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; font-weight: 500; }
+  .hero-meta-value { font-family: 'Fraunces', serif; font-size: 28px; color: var(--ink); font-weight: 400; line-height: 1.1; }
+  .hero-meta-value small { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--ink-3); margin-left: 4px; font-weight: 300; }
+
+  .section { margin-bottom: 80px; position: relative; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 36px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .section-title { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 400; letter-spacing: -0.02em; color: var(--ink); }
+  .section-title em { color: var(--brass); font-style: italic; font-weight: 300; position: relative; display: inline-block; }
+  .section-title em::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: left; transition: transform 0.6s ease; }
+  .section:hover .section-title em::after { transform: scaleX(1); }
+  .section-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); letter-spacing: 0.14em; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+  .stat { background: var(--bg-2); padding: 32px 28px; position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); cursor: default; }
+  .stat::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent-line, transparent); opacity: 0.6; transform: scaleX(0.3); transform-origin: left; transition: all 0.4s; }
+  .stat:hover::before { transform: scaleX(1); opacity: 1; }
+  .stat::after { content: ''; position: absolute; bottom: -50%; right: -30%; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, var(--accent-line), transparent 70%); opacity: 0; transition: opacity 0.5s; }
+  .stat:hover::after { opacity: 0.15; }
+  .stat:hover { background: var(--bg-3); transform: translateY(-2px); }
+  .stat:nth-child(1) { --accent-line: var(--brass); }
+  .stat:nth-child(2) { --accent-line: var(--sage); }
+  .stat:nth-child(3) { --accent-line: var(--terra); }
+  .stat:nth-child(4) { --accent-line: var(--plum); }
+  .stat-label { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 18px; font-weight: 500; }
+  .stat-value { font-family: 'Fraunces', serif; font-size: 48px; line-height: 1; color: var(--ink); font-weight: 400; letter-spacing: -0.025em; position: relative; }
+  .stat-value .unit { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--ink-3); margin-left: 6px; font-weight: 300; }
+  .stat-delta { margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sage); letter-spacing: 0.04em; transition: color 0.3s; }
+  .stat-delta.neutral { color: var(--ink-3); }
+  .stat-delta.warn { color: var(--brass); }
+  .stat-bar { margin-top: 20px; height: 3px; background: var(--bg); position: relative; overflow: hidden; border-radius: 2px; }
+  .stat-bar::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--accent-line), var(--brass-hi)); width: var(--pct, 0%); transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 0 10px var(--accent-line); }
+  .stat-bar::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: barShine 2.5s ease-in-out infinite; z-index: 2; }
+  @keyframes barShine { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+
+  .phases { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .phase { border: 1px solid var(--line); border-bottom: 0; background: var(--bg-2); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
+  .phase::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--phase-color, var(--brass)); opacity: 0.4; transition: all 0.4s; box-shadow: 0 0 0 var(--phase-color); }
+  .phase:hover::before { opacity: 1; box-shadow: 0 0 20px var(--phase-color); width: 4px; }
+  .phase.complete::before { opacity: 1; }
+  .phase::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 0% 50%, var(--phase-color), transparent 40%); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+  .phase:hover::after { opacity: 0.04; }
+  .phase:last-child { border-bottom: 1px solid var(--line); }
+  .phase-head { display: grid; grid-template-columns: 100px 1fr 300px 120px 60px; align-items: center; padding: 30px 32px 30px 36px; cursor: pointer; gap: 32px; transition: all 0.3s; position: relative; z-index: 1; }
+  .phase-head:hover { background: rgba(255,255,255,0.02); }
+  .phase-num { font-family: 'Fraunces', serif; font-size: 52px; color: var(--ink-4); font-style: italic; line-height: 1; font-weight: 300; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  .phase:hover .phase-num, .phase.complete .phase-num { color: var(--phase-color, var(--brass)); transform: scale(1.08) translateX(4px); text-shadow: 0 0 30px var(--phase-color); }
+  .phase-title-block .phase-title { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 400; letter-spacing: -0.02em; color: var(--ink); transition: transform 0.3s; }
+  .phase:hover .phase-title-block .phase-title { transform: translateX(6px); }
+  .phase-title-block .phase-sub { margin-top: 6px; font-size: 13px; color: var(--ink-3); letter-spacing: 0.02em; line-height: 1.4; }
+  .phase-progress { display: flex; align-items: center; gap: 14px; }
+  .phase-progress-bar { flex: 1; height: 4px; background: var(--bg); position: relative; overflow: hidden; border-radius: 2px; }
+  .phase-progress-bar::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--phase-color), var(--brass-hi)); width: var(--p, 0%); transition: width 1s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 0 12px var(--phase-color); }
+  .phase-progress-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-3); letter-spacing: 0.04em; min-width: 56px; text-align: right; font-weight: 500; }
+  .phase-hours { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); letter-spacing: 0.04em; text-align: right; }
+  .phase-toggle { font-family: 'Fraunces', serif; font-size: 32px; color: var(--ink-3); transition: all 0.5s cubic-bezier(0.65, 0, 0.35, 1); text-align: right; line-height: 1; font-weight: 300; }
+  .phase.open .phase-toggle { transform: rotate(135deg) scale(1.2); color: var(--phase-color, var(--brass)); text-shadow: 0 0 20px var(--phase-color); }
+  .phase-body { max-height: 0; overflow: hidden; padding: 0 36px; transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s; }
+  .phase.open .phase-body { max-height: 5000px; padding: 0 36px 40px 36px; border-top: 1px dashed var(--line-2); }
+  .phase-body > * { opacity: 0; transform: translateY(20px); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .phase.open .phase-body > * { opacity: 1; transform: translateY(0); }
+  .phase.open .phase-body > *:nth-child(1) { transition-delay: 0.1s; }
+  .phase.open .phase-body > *:nth-child(2) { transition-delay: 0.15s; }
+  .phase.open .phase-body > *:nth-child(3) { transition-delay: 0.2s; }
+  .phase.open .phase-body > *:nth-child(4) { transition-delay: 0.25s; }
+  .phase.open .phase-body > *:nth-child(5) { transition-delay: 0.3s; }
+  .phase.open .phase-body > *:nth-child(6) { transition-delay: 0.35s; }
+  .phase.open .phase-body > *:nth-child(7) { transition-delay: 0.4s; }
+  .phase.open .phase-body > *:nth-child(8) { transition-delay: 0.45s; }
+
+  .phase-meta { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 0; padding: 32px 0; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  .phase-meta-item { padding-right: 32px; border-right: 1px solid var(--line); transition: transform 0.3s; }
+  .phase-meta-item:hover { transform: translateY(-2px); }
+  .phase-meta-item:last-child { border-right: 0; padding-left: 32px; padding-right: 0; }
+  .phase-meta-item:nth-child(2) { padding-left: 32px; }
+  .phase-meta-item .l { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; font-weight: 500; }
+  .phase-meta-item .v { font-family: 'Fraunces', serif; font-size: 16px; color: var(--ink-2); line-height: 1.5; }
+
+  .phase-section-title { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--phase-color, var(--brass)); margin-bottom: 18px; font-weight: 600; display: flex; align-items: center; gap: 14px; }
+  .phase-section-title::after { content: ''; flex: 1; height: 1px; background: var(--line); background-image: linear-gradient(90deg, var(--phase-color), transparent); opacity: 0.4; }
+
+  .lessons { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 32px; border-radius: 2px; overflow: hidden; }
+  .lesson { background: var(--bg-2); padding: 18px 22px; display: grid; grid-template-columns: 24px 1fr 170px 140px 110px; align-items: center; gap: 20px; transition: all 0.3s; position: relative; }
+  .lesson::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--phase-color, var(--brass)); opacity: 0.3; transition: width 0.3s; }
+  .lesson:hover { background: var(--bg-3); padding-left: 28px; }
+  .lesson:hover::before { width: 3px; }
+  .lesson-check { width: 22px; height: 22px; border: 1.5px solid var(--line-3); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; background: var(--bg); transition: all 0.3s cubic-bezier(0.65, 0, 0.35, 1); border-radius: 4px; position: relative; overflow: hidden; }
+  .lesson-check::before { content: ''; position: absolute; inset: 0; background: var(--phase-color, var(--brass)); transform: scale(0); border-radius: 4px; transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1); }
+  .lesson-check:hover { border-color: var(--phase-color, var(--brass)); transform: scale(1.1) rotate(5deg); }
+  .lesson-check.checked { border-color: var(--phase-color, var(--brass)); }
+  .lesson-check.checked::before { transform: scale(1); }
+  .lesson-check.checked::after { content: '✓'; font-size: 14px; font-weight: 700; color: var(--bg); position: relative; z-index: 1; animation: checkBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes checkBounce { 0% { transform: scale(0) rotate(-30deg); } 100% { transform: scale(1) rotate(0deg); } }
+  .lesson-title { font-size: 14.5px; color: var(--ink); font-weight: 400; }
+  .lesson-title .sub { font-size: 12px; color: var(--ink-3); margin-top: 4px; display: block; line-height: 1.45; font-weight: 300; }
+  .lesson-source { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
+  .lesson-time { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-3); }
+  .lesson-rate { display: flex; gap: 4px; justify-content: flex-end; }
+  .lesson-rate .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line-3); cursor: pointer; transition: all 0.25s cubic-bezier(0.65, 0, 0.35, 1); }
+  .lesson-rate .dot:hover { border-color: var(--phase-color, var(--brass)); transform: scale(1.4); box-shadow: 0 0 8px var(--phase-color); }
+  .lesson-rate .dot.on { background: var(--phase-color, var(--brass)); border-color: var(--phase-color, var(--brass)); box-shadow: 0 0 6px var(--phase-color); }
+
+  .pm-block { background: linear-gradient(135deg, var(--bg-3), var(--bg-elev)); border: 1px solid var(--line-2); padding: 26px 30px; margin-bottom: 22px; position: relative; overflow: hidden; }
+  .pm-block::before { content: '◈'; position: absolute; top: -20px; right: -10px; font-size: 120px; color: var(--phase-color, var(--brass)); opacity: 0.06; line-height: 1; font-family: serif; transition: transform 0.5s; }
+  .pm-block:hover::before { transform: rotate(45deg) scale(1.2); }
+  .pm-tag { font-family: 'Inter', sans-serif; font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--phase-color, var(--brass)); margin-bottom: 12px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .pm-tag::before { content: '◈'; font-size: 12px; animation: rotateSlow 8s linear infinite; }
+  @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .pm-title { font-family: 'Fraunces', serif; font-size: 19px; margin-bottom: 8px; color: var(--ink); font-weight: 400; }
+  .pm-desc { font-size: 14px; color: var(--ink-2); line-height: 1.65; position: relative; }
+  .pm-formula { margin-top: 16px; padding: 12px 16px; background: var(--bg); border-left: 2px solid var(--phase-color, var(--brass)); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-2); letter-spacing: 0.02em; position: relative; line-height: 1.7; }
+
+  .exercise-block { background: linear-gradient(135deg, var(--bg-3), var(--bg-elev)); border-left: 3px solid var(--phase-color, var(--brass)); padding: 32px; margin-bottom: 22px; position: relative; overflow: hidden; }
+  .exercise-block::before { content: '✦'; position: absolute; top: -30px; right: 20px; font-size: 140px; color: var(--phase-color, var(--brass)); opacity: 0.05; line-height: 1; font-family: serif; animation: floatStar 6s ease-in-out infinite; }
+  @keyframes floatStar { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(15deg); } }
+  .exercise-tag { font-family: 'Inter', sans-serif; font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--phase-color, var(--brass)); margin-bottom: 16px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+  .exercise-tag::before { content: '✦'; font-size: 14px; }
+  .exercise-title { font-family: 'Fraunces', serif; font-size: 24px; margin-bottom: 16px; font-weight: 400; color: var(--ink); letter-spacing: -0.015em; }
+  .exercise-desc { font-size: 15px; color: var(--ink-2); line-height: 1.7; margin-bottom: 20px; font-weight: 300; }
+  .exercise-deliverable { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--ink-2); padding: 16px 18px; background: rgba(0,0,0,0.3); border: 1px dashed var(--line-2); line-height: 1.6; border-radius: 2px; }
+  .exercise-deliverable b { color: var(--phase-color, var(--brass)); font-weight: 600; }
+
+  .genai-block { background: linear-gradient(135deg, rgba(199,155,217,0.1), rgba(232,184,90,0.05)); border: 1px solid rgba(199,155,217,0.3); padding: 26px 30px; margin-top: 22px; position: relative; overflow: hidden; }
+  .genai-block::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(199,155,217,0.1) 50%, transparent 70%); background-size: 200% 100%; animation: shimmer 4s linear infinite; pointer-events: none; }
+  .genai-tag { font-family: 'Inter', sans-serif; font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--plum); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-weight: 600; position: relative; z-index: 1; }
+  .genai-tag::before { content: '◇'; font-size: 14px; animation: rotateSlow 6s linear infinite; }
+  .genai-list { list-style: none; position: relative; z-index: 1; }
+  .genai-list li { padding: 8px 0; font-size: 14px; color: var(--ink-2); display: flex; gap: 14px; line-height: 1.6; font-weight: 300; transition: transform 0.3s, color 0.3s; }
+  .genai-list li:hover { transform: translateX(6px); color: var(--ink); }
+  .genai-list li::before { content: '→'; color: var(--plum); flex: 0 0 auto; font-weight: 500; transition: transform 0.3s; }
+  .genai-list li:hover::before { transform: translateX(4px); }
+
+  .week-grid { display: grid; grid-template-columns: 100px repeat(7, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+  .week-cell { background: var(--bg-2); padding: 16px 14px; min-height: 96px; transition: background 0.2s; }
+  .week-cell:hover { background: var(--bg-3); }
+  .week-cell.head { background: var(--bg); padding: 20px 14px; }
+  .week-cell.head .day { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+  .week-cell.head .date { font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-top: 6px; font-weight: 400; }
+  .week-cell.weeklabel { background: var(--bg); display: flex; align-items: center; justify-content: center; }
+  .week-cell.weeklabel span { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-3); letter-spacing: 0.14em; transform: rotate(-90deg); white-space: nowrap; text-transform: uppercase; }
+  .session { font-size: 12px; padding: 10px 12px; background: var(--bg-3); border-left: 2px solid var(--brass); margin-bottom: 6px; transition: all 0.3s; cursor: pointer; border-radius: 2px; }
+  .session:hover { background: var(--bg-elev); transform: translateX(4px); box-shadow: -4px 0 0 var(--brass); }
+  .session.weekend { border-left-color: var(--indigo); }
+  .session.weekend:hover { box-shadow: -4px 0 0 var(--indigo); }
+  .session.exercise { border-left-color: var(--sage); }
+  .session.exercise:hover { box-shadow: -4px 0 0 var(--sage); }
+  .session .s-time { font-family: 'JetBrains Mono', monospace; color: var(--ink-3); font-size: 10px; letter-spacing: 0.06em; }
+  .session .s-title { color: var(--ink-2); margin-top: 4px; line-height: 1.4; font-weight: 400; }
+
+  .form-card { background: var(--bg-2); border: 1px solid var(--line); padding: 36px; margin-bottom: 40px; position: relative; overflow: hidden; border-radius: 2px; }
+  .form-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--brass), transparent); background-size: 200% 100%; animation: shimmer 6s linear infinite; }
+  .form-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 22px; }
+  .form-row.wide { grid-template-columns: 1fr; }
+  .form-row.split-2 { grid-template-columns: 1fr 3fr; }
+  .form-group label { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); display: block; margin-bottom: 12px; font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--bg); border: 1px solid var(--line-2); color: var(--ink); padding: 13px 16px; font-family: 'Inter', sans-serif; font-size: 14px; transition: all 0.3s; border-radius: 3px; font-weight: 400; }
+  .form-group select { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%23a39880' d='M0 0l5 6 5-6z'/></svg>"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+  .form-group textarea { font-family: 'Inter', sans-serif; min-height: 92px; resize: vertical; line-height: 1.55; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: 0; border-color: var(--brass); background: var(--bg-3); box-shadow: 0 0 0 3px rgba(232,184,90,0.1); }
+  .form-group .mono-input { font-family: 'JetBrains Mono', monospace; }
+
+  .btn-primary { background: linear-gradient(135deg, var(--brass), var(--brass-hi)); color: var(--bg); border: 0; padding: 14px 36px; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; font-weight: 700; border-radius: 3px; position: relative; overflow: hidden; box-shadow: 0 4px 16px rgba(232,184,90,0.2); }
+  .btn-primary::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%); background-size: 200% 100%; background-position: 200% 0; transition: background-position 0.6s; }
+  .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 24px rgba(232,184,90,0.4); }
+  .btn-primary:hover::before { background-position: -200% 0; }
+  .btn-primary:active { transform: translateY(0) scale(0.98); }
+  .btn-ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--line-2); padding: 14px 36px; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; font-weight: 500; border-radius: 3px; }
+  .btn-ghost:hover { border-color: var(--brass); color: var(--ink); background: rgba(232,184,90,0.05); transform: translateY(-2px); }
+
+  .log-entries { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+  .log-entry { background: var(--bg-2); padding: 22px 26px; display: grid; grid-template-columns: 110px 1fr 140px 120px 100px 36px; gap: 22px; align-items: center; transition: all 0.3s; animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+  .log-entry:hover { background: var(--bg-3); transform: translateX(4px); }
+  .log-entry .e-date { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.06em; }
+  .log-entry .e-topic { font-size: 14.5px; color: var(--ink); }
+  .log-entry .e-topic .e-phase { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-bottom: 4px; font-weight: 600; }
+  .log-entry .e-dur { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: var(--ink-2); }
+  .log-entry .e-rating { display: flex; gap: 4px; }
+  .log-entry .e-rating .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line-3); }
+  .log-entry .e-rating .dot.on { background: var(--brass); border-color: var(--brass); box-shadow: 0 0 4px var(--brass); }
+  .log-entry .e-type { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); padding: 5px 10px; border: 1px solid var(--line-2); display: inline-block; text-align: center; border-radius: 3px; }
+  .log-entry .e-del { background: transparent; border: 0; color: var(--ink-4); cursor: pointer; font-size: 20px; transition: all 0.3s; line-height: 1; }
+  .log-entry .e-del:hover { color: var(--terra); transform: rotate(90deg); }
+  .empty-state { padding: 72px 24px; text-align: center; color: var(--ink-3); font-style: italic; font-family: 'Fraunces', serif; font-size: 17px; }
+
+  .chart-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; margin-bottom: 28px; }
+  .chart-card { background: var(--bg-2); border: 1px solid var(--line); padding: 36px; position: relative; overflow: hidden; border-radius: 2px; transition: all 0.4s; }
+  .chart-card:hover { border-color: var(--line-2); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+  .chart-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--brass), transparent); transform: scaleX(0.3); transform-origin: left; transition: transform 0.5s; }
+  .chart-card:hover::before { transform: scaleX(1); }
+  .chart-card h3 { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 400; margin-bottom: 8px; color: var(--ink); letter-spacing: -0.015em; }
+  .chart-card .csub { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 32px; font-weight: 500; }
+  .chart-svg { width: 100%; height: 280px; display: block; }
+  .legend { display: flex; gap: 24px; margin-top: 22px; font-size: 12px; color: var(--ink-3); flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-item .swatch { width: 12px; height: 12px; border-radius: 3px; }
+
+  .heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .heat-cell { aspect-ratio: 1; background: var(--bg); border: 1px solid var(--line); position: relative; border-radius: 3px; transition: all 0.3s cubic-bezier(0.65, 0, 0.35, 1); cursor: pointer; }
+  .heat-cell:hover { transform: scale(1.2) rotate(2deg); border-color: var(--brass); z-index: 2; box-shadow: 0 0 16px var(--brass); }
+  .heat-cell[data-l="0"] { background: var(--bg); }
+  .heat-cell[data-l="1"] { background: rgba(232,184,90,0.22); border-color: rgba(232,184,90,0.3); }
+  .heat-cell[data-l="2"] { background: rgba(232,184,90,0.5); border-color: rgba(232,184,90,0.5); }
+  .heat-cell[data-l="3"] { background: rgba(232,184,90,0.78); border-color: var(--brass); }
+  .heat-cell[data-l="4"] { background: var(--brass); border-color: var(--brass-hi); box-shadow: 0 0 8px rgba(232,184,90,0.4); }
+  .heat-cell .tip { display: none; position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); background: var(--bg); border: 1px solid var(--line-2); padding: 7px 12px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; white-space: nowrap; color: var(--ink); z-index: 10; border-radius: 3px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+  .heat-cell:hover .tip { display: block; animation: tipIn 0.2s ease; }
+  @keyframes tipIn { from { opacity: 0; transform: translateX(-50%) translateY(4px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+  .streak-card { background: linear-gradient(135deg, rgba(232,184,90,0.15), rgba(232,184,90,0.02)); border: 1px solid rgba(232,184,90,0.35); padding: 40px; text-align: center; position: relative; overflow: hidden; border-radius: 2px; }
+  .streak-card::before { content: ''; position: absolute; top: -60%; right: -40%; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(232,184,90,0.25), transparent 70%); animation: orbPulse 4s ease-in-out infinite; }
+  @keyframes orbPulse { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.15); opacity: 1; } }
+  .streak-card::after { content: ''; position: absolute; bottom: -40%; left: -20%; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(224,154,191,0.2), transparent 70%); animation: orbPulse 5s ease-in-out infinite reverse; }
+  .streak-num { font-family: 'Fraunces', serif; font-size: 96px; line-height: 1; color: var(--brass); font-weight: 300; letter-spacing: -0.05em; position: relative; z-index: 1; background: linear-gradient(135deg, var(--brass), var(--brass-hi)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .streak-label { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-3); margin-top: 12px; font-weight: 500; position: relative; z-index: 1; }
+  .streak-meta { margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-3); position: relative; z-index: 1; }
+
+  .journal-grid { display: grid; grid-template-columns: 340px 1fr; gap: 0; border: 1px solid var(--line); background: var(--bg-2); border-radius: 2px; overflow: hidden; }
+  .journal-side { border-right: 1px solid var(--line); padding: 0; }
+  .journal-tab { padding: 24px 28px; border-bottom: 1px solid var(--line); cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+  .journal-tab::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(135deg, var(--brass), var(--brass-hi)); transition: width 0.3s; }
+  .journal-tab:hover { background: var(--bg-3); padding-left: 32px; }
+  .journal-tab.active { background: var(--bg-3); padding-left: 32px; }
+  .journal-tab.active::before { width: 3px; box-shadow: 0 0 12px var(--brass); }
+  .journal-tab .jp { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-3); letter-spacing: 0.14em; }
+  .journal-tab .jt { font-family: 'Fraunces', serif; font-size: 18px; margin-top: 6px; color: var(--ink); font-weight: 400; }
+  .journal-tab .jw { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-4); margin-top: 6px; }
+  .journal-content { padding: 44px 48px; min-height: 500px; }
+  .journal-content h3 { font-family: 'Fraunces', serif; font-size: 36px; margin-bottom: 8px; font-weight: 400; color: var(--ink); letter-spacing: -0.025em; }
+  .journal-content .meta { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 32px; font-weight: 500; }
+  .journal-content .prompt { background: linear-gradient(135deg, var(--bg), var(--bg-3)); border-left: 3px solid var(--plum); padding: 18px 22px; margin-bottom: 24px; font-family: 'Fraunces', serif; font-style: italic; font-size: 15px; color: var(--ink-2); line-height: 1.6; position: relative; overflow: hidden; border-radius: 2px; }
+  .prompt::before { content: '"'; position: absolute; top: -10px; right: 8px; font-size: 60px; color: var(--plum); opacity: 0.2; font-family: serif; line-height: 1; }
+  .journal-content textarea { width: 100%; min-height: 340px; background: var(--bg); border: 1px solid var(--line-2); color: var(--ink); padding: 26px; font-family: 'Fraunces', serif; font-size: 17px; line-height: 1.8; resize: vertical; border-radius: 3px; font-weight: 400; transition: all 0.3s; }
+  .journal-content textarea:focus { outline: 0; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(232,184,90,0.1); }
+  .journal-actions { margin-top: 20px; display: flex; gap: 16px; align-items: center; }
+  .journal-actions .saved { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--sage); letter-spacing: 0.06em; opacity: 0; transition: opacity 0.3s; }
+  .journal-actions .saved.visible { opacity: 1; }
+
+  .artifact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 32px; }
+  .artifact-card { background: var(--bg-2); border: 1px solid var(--line); padding: 28px; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; border-radius: 2px; }
+  .artifact-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--type-color, var(--brass)); box-shadow: 0 0 16px var(--type-color, var(--brass)); }
+  .artifact-card::after { content: ''; position: absolute; top: -50%; right: -20%; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, var(--type-color), transparent 70%); opacity: 0; transition: opacity 0.5s; }
+  .artifact-card:hover::after { opacity: 0.08; }
+  .artifact-card:hover { border-color: var(--line-3); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+  .artifact-card.sql { --type-color: var(--indigo); }
+  .artifact-card.python { --type-color: var(--sage); }
+  .artifact-card.brief { --type-color: var(--brass); }
+  .artifact-card.deck { --type-color: var(--plum); }
+  .artifact-head { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; }
+  .artifact-type { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; padding: 5px 12px; border: 1px solid var(--type-color, var(--brass)); color: var(--type-color, var(--brass)); border-radius: 2px; font-weight: 600; }
+  .artifact-title { font-family: 'Fraunces', serif; font-size: 20px; margin-bottom: 12px; color: var(--ink); font-weight: 400; line-height: 1.3; }
+  .artifact-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); margin-bottom: 16px; letter-spacing: 0.04em; }
+  .artifact-link { color: var(--brass); font-size: 12.5px; text-decoration: none; border-bottom: 1px dashed var(--brass); padding-bottom: 1px; word-break: break-all; transition: color 0.3s; }
+  .artifact-link:hover { color: var(--ink); border-color: var(--ink); }
+  .artifact-del { background: transparent; border: 0; color: var(--ink-4); cursor: pointer; font-size: 20px; line-height: 1; transition: all 0.3s; }
+  .artifact-del:hover { color: var(--terra); transform: rotate(90deg); }
+
+  .capstone-hero { background: radial-gradient(circle at 0% 0%, rgba(224,154,191,0.15), transparent 50%), radial-gradient(circle at 100% 100%, rgba(232,184,90,0.1), transparent 50%), linear-gradient(135deg, var(--bg-2), var(--bg-elev)); border: 1px solid var(--line); padding: 64px; margin-bottom: 40px; position: relative; overflow: hidden; border-radius: 2px; }
+  .capstone-hero::before { content: '✦'; position: absolute; bottom: 32px; right: 40px; font-size: 120px; color: var(--rose); opacity: 0.15; font-family: serif; line-height: 1; animation: floatStar 8s ease-in-out infinite; }
+  .capstone-hero::after { content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(224,154,191,0.15), transparent 65%); animation: orbPulse 6s ease-in-out infinite; }
+  .capstone-eyebrow { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--rose); margin-bottom: 22px; font-weight: 600; position: relative; z-index: 1; }
+  .capstone-title { font-family: 'Fraunces', serif; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; max-width: 780px; font-weight: 400; color: var(--ink); letter-spacing: -0.03em; position: relative; z-index: 1; }
+  .capstone-title em { color: var(--rose); font-style: italic; font-weight: 300; background: linear-gradient(120deg, var(--rose), var(--brass), var(--rose)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 5s linear infinite; }
+  .capstone-desc { margin-top: 28px; max-width: 660px; color: var(--ink-2); line-height: 1.75; font-size: 16px; position: relative; z-index: 1; font-weight: 300; }
+  .capstone-stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 32px; border-radius: 2px; overflow: hidden; }
+  .cap-stage { background: var(--bg-2); padding: 28px; transition: all 0.4s; border-top: 2px solid transparent; cursor: default; position: relative; overflow: hidden; }
+  .cap-stage::before { content: ''; position: absolute; top: -50%; right: -30%; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, var(--rose), transparent 70%); opacity: 0; transition: opacity 0.4s; }
+  .cap-stage:hover::before { opacity: 0.1; }
+  .cap-stage:hover { background: var(--bg-3); border-top-color: var(--rose); transform: translateY(-4px); }
+  .cap-stage .csn { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-4); letter-spacing: 0.14em; transition: color 0.3s; }
+  .cap-stage:hover .csn { color: var(--rose); }
+  .cap-stage .cst { font-family: 'Fraunces', serif; font-size: 20px; margin-top: 12px; line-height: 1.2; color: var(--ink); font-weight: 400; }
+  .cap-stage .csd { font-size: 13px; color: var(--ink-3); margin-top: 14px; line-height: 1.6; font-weight: 300; }
+
+  .portfolio-intro { background: var(--bg-2); border: 1px solid var(--line); padding: 36px; margin-bottom: 36px; display: grid; grid-template-columns: 2fr 1fr; gap: 36px; align-items: center; border-radius: 2px; position: relative; overflow: hidden; }
+  .portfolio-intro::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--brass), transparent); background-size: 200% 100%; animation: shimmer 5s linear infinite; }
+  .portfolio-intro h3 { font-family: 'Fraunces', serif; font-size: 28px; margin-bottom: 14px; font-weight: 400; letter-spacing: -0.015em; }
+  .portfolio-intro p { font-size: 14.5px; color: var(--ink-2); line-height: 1.7; font-weight: 300; }
+  .rice-formula { background: var(--bg); padding: 24px; border-left: 3px solid var(--brass); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--ink-2); line-height: 1.85; border-radius: 2px; box-shadow: 0 0 24px rgba(232,184,90,0.08); }
+  .rice-formula b { color: var(--brass); font-weight: 600; }
+
+  .portfolio-table { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 28px; border-radius: 2px; overflow: hidden; }
+  .pf-row { background: var(--bg-2); padding: 20px 24px; display: grid; grid-template-columns: 1fr 100px 100px 100px 100px 110px 36px; gap: 18px; align-items: center; transition: all 0.3s; animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  .pf-row:hover { background: var(--bg-3); transform: translateX(4px); }
+  .pf-row.head { background: var(--bg); padding: 16px 24px; }
+  .pf-row.head:hover { transform: none; }
+  .pf-row.head > div { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+  .pf-row .pf-name { font-size: 14.5px; color: var(--ink); }
+  .pf-row .pf-name .sub { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; display: block; font-weight: 300; }
+  .pf-row .pf-num { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-2); text-align: center; }
+  .pf-row .pf-score { font-family: 'Fraunces', serif; font-size: 26px; color: var(--brass); text-align: center; font-weight: 500; transition: all 0.3s; }
+  .pf-row:hover .pf-score { transform: scale(1.1); }
+  .pf-row .pf-score.low { color: var(--ink-3); }
+  .pf-row .pf-score.med { color: var(--brass); text-shadow: 0 0 12px rgba(232,184,90,0.4); }
+  .pf-row .pf-score.high { color: var(--sage); text-shadow: 0 0 16px rgba(149,192,138,0.5); }
+
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+  .principle { background: var(--bg-2); padding: 36px; transition: all 0.4s; position: relative; overflow: hidden; cursor: default; }
+  .principle::before { content: ''; position: absolute; top: -50%; right: -30%; width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle, var(--brass), transparent 70%); opacity: 0; transition: opacity 0.5s; }
+  .principle:hover::before { opacity: 0.06; }
+  .principle:hover { background: var(--bg-3); transform: translateY(-4px); }
+  .principle-num { font-family: 'Fraunces', serif; font-size: 48px; color: var(--brass); font-style: italic; line-height: 1; margin-bottom: 22px; font-weight: 300; transition: all 0.4s; display: inline-block; }
+  .principle:hover .principle-num { transform: scale(1.15) rotate(-5deg); text-shadow: 0 0 30px rgba(232,184,90,0.5); }
+  .principle h4 { font-family: 'Fraunces', serif; font-size: 21px; margin-bottom: 12px; font-weight: 400; color: var(--ink); letter-spacing: -0.015em; }
+  .principle p { font-size: 14px; color: var(--ink-2); line-height: 1.7; font-weight: 300; }
+  .principle p .mono { font-size: 12px; color: var(--brass); }
+
+  .footer-note { margin-top: 140px; padding: 56px 0 64px; border-top: 1px solid var(--line); font-family: 'Fraunces', serif; font-style: italic; color: var(--ink-3); font-size: 17px; text-align: center; position: relative; }
+  .footer-note em { color: var(--brass); font-style: italic; }
+  .footer-note::before { content: '⟢'; display: block; font-size: 24px; color: var(--brass); margin-bottom: 24px; opacity: 0.6; animation: rotateSlow 12s linear infinite; }
+
+  @media (max-width: 1024px) {
+    .nav-tabs { flex-wrap: wrap; }
+    .hero-meta { grid-template-columns: repeat(2, 1fr); }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-grid { grid-template-columns: 1fr; }
+    .artifact-grid { grid-template-columns: 1fr; }
+    .capstone-stages { grid-template-columns: repeat(2, 1fr); }
+    .principles { grid-template-columns: 1fr; }
+    .phase-head { grid-template-columns: 60px 1fr 60px; gap: 14px; padding: 22px; }
+    .phase-head .phase-progress, .phase-head .phase-hours { display: none; }
+    .lesson { grid-template-columns: 24px 1fr 100px; gap: 14px; padding: 16px; }
+    .lesson-source, .lesson-time { display: none; }
+    .week-grid { grid-template-columns: 60px repeat(7, 1fr); font-size: 10px; }
+    .journal-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr 1fr; }
+    .log-entry { grid-template-columns: 1fr; gap: 10px; padding: 18px; }
+    .portfolio-intro { grid-template-columns: 1fr; }
+    .pf-row { grid-template-columns: 1fr 60px 60px 60px 60px 80px 36px; gap: 8px; font-size: 11px; }
+    .cursor-glow { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="bg-orb o1"></div>
+<div class="bg-orb o2"></div>
+<div class="bg-orb o3"></div>
+<div class="bg-orb o4"></div>
+<div class="grain"></div>
+<div class="cursor-glow" id="cursor"></div>
+
+<div class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">Campaign <em>Strategy</em></div>
+      <div class="brand-divider"></div>
+      <div class="brand-meta">Amit Pandit · Lulu Retail · GCC</div>
+    </div>
+    <div class="nav-tabs" id="nav-tabs">
+      <div class="nav-indicator" id="nav-indicator"></div>
+      <button class="nav-tab active" data-view="overview">Overview</button>
+      <button class="nav-tab" data-view="curriculum">Curriculum</button>
+      <button class="nav-tab" data-view="portfolio">Portfolio</button>
+      <button class="nav-tab" data-view="schedule">Schedule</button>
+      <button class="nav-tab" data-view="log">Log</button>
+      <button class="nav-tab" data-view="analytics">Analytics</button>
+      <button class="nav-tab" data-view="journal">Journal</button>
+      <button class="nav-tab" data-view="artifacts">Artifacts</button>
+      <button class="nav-tab" data-view="capstone">Capstone</button>
+    </div>
+    <div class="topbar-time mono" id="clock">—</div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="view active" id="view-overview">
+  <div class="hero">
+    <div class="hero-bignum">№001</div>
+    <div class="hero-eyebrow"><span>Curriculum № 001 · Issued April 2026</span></div>
+    <h1 class="hero-title" id="hero-title-target"></h1>
+    <p class="hero-sub">Five phases. Twenty-eight lessons. Real Lulu schema, real GCC seasonality, real PM frameworks (RICE, JTBD, hypothesis-driven design), with GenAI woven through every layer. No theory without a query to run; no exercise without a brief to defend.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><div class="hero-meta-label">Duration</div><div class="hero-meta-value">10 weeks <small>~75 hrs</small></div></div>
+      <div class="hero-meta-item"><div class="hero-meta-label">Cadence</div><div class="hero-meta-value">7–8 hrs <small>/ week</small></div></div>
+      <div class="hero-meta-item"><div class="hero-meta-label">Phases</div><div class="hero-meta-value">5 <small>+ capstone</small></div></div>
+      <div class="hero-meta-item"><div class="hero-meta-label">Stack</div><div class="hero-meta-value">Coursera<small>· DataCamp · Free</small></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">At a <em>glance</em></h2><div class="section-num">/ 01 — Status</div></div>
+    <div class="stat-grid" id="stat-grid">
+      <div class="stat"><div class="stat-label">Lessons Complete</div><div class="stat-value" id="s-lessons">0<span class="unit">/ 28</span></div><div class="stat-delta neutral" id="s-lessons-d">Begin Phase 01 to unlock</div><div class="stat-bar" id="s-lessons-bar" style="--pct:0%"></div></div>
+      <div class="stat"><div class="stat-label">Hours Logged</div><div class="stat-value" id="s-hours">0<span class="unit">h</span></div><div class="stat-delta neutral" id="s-hours-d">0h this week</div><div class="stat-bar" id="s-hours-bar" style="--pct:0%"></div></div>
+      <div class="stat"><div class="stat-label">Current Streak</div><div class="stat-value" id="s-streak">0<span class="unit">days</span></div><div class="stat-delta neutral" id="s-streak-d">Log your first session</div><div class="stat-bar" id="s-streak-bar" style="--pct:0%"></div></div>
+      <div class="stat"><div class="stat-label">Mastery Avg</div><div class="stat-value" id="s-mastery">—<span class="unit">/ 5</span></div><div class="stat-delta neutral" id="s-mastery-d">Rate lessons to populate</div><div class="stat-bar" id="s-mastery-bar" style="--pct:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">The five <em>movements</em></h2><div class="section-num">/ 02 — Architecture</div></div>
+    <div class="phases" id="phases-overview"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">Operating <em>principles</em></h2><div class="section-num">/ 03 — How this works</div></div>
+    <div class="principles">
+      <div class="principle"><div class="principle-num">i.</div><h4>Theory followed by SQL</h4><p>Every concept earns its place by surviving contact with <span class="mono">gold.transaction.uae_pos_transactions</span>. If you can't query it, you don't yet know it.</p></div>
+      <div class="principle"><div class="principle-num">ii.</div><h4>PM rigour over folk wisdom</h4><p>RICE-score campaign ideas. Write hypothesis statements before you test. Use Jobs-to-be-Done before you segment. Frameworks aren't decoration — they're how strategists think out loud.</p></div>
+      <div class="principle"><div class="principle-num">iii.</div><h4>GenAI as co-pilot, not crutch</h4><p>GenAI generates the brief; you defend the targeting logic. The model writes commentary; you decide which insight is real. Speed comes from delegation; credibility from judgement.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-curriculum">
+  <div class="hero" style="padding: 64px 0 48px;">
+    <div class="hero-bignum">02</div>
+    <div class="hero-eyebrow"><span>The Programme</span></div>
+    <h1 class="hero-title" style="font-size: clamp(40px, 5vw, 64px);">Twenty-eight lessons, organised into <em>five movements</em>.</h1>
+    <p class="hero-sub">Click any phase to expand. Mark lessons complete, rate your concept mastery from one to five, and watch the analytics fill in beneath you. Each phase carries its own PM framework — explicitly named, explicitly applied.</p>
+  </div>
+  <div class="phases" id="phases-full"></div>
+</div>
+
+<div class="view" id="view-portfolio">
+  <div class="hero" style="padding: 64px 0 48px;">
+    <div class="hero-bignum">03</div>
+    <div class="hero-eyebrow"><span>Campaign Portfolio Tool</span></div>
+    <h1 class="hero-title" style="font-size: clamp(40px, 5vw, 64px);">Score campaign ideas with <em>RICE</em>. Decide what to build first.</h1>
+    <p class="hero-sub">A working RICE prioritisation tool you can use during and after the curriculum. Add campaign concepts, score them, watch the portfolio rank itself.</p>
+  </div>
+
+  <div class="portfolio-intro">
+    <div>
+      <h3>The RICE framework, applied to campaigns</h3>
+      <p style="margin-bottom: 14px;"><b style="color: var(--brass); font-weight: 500;">Reach</b> — How many customers will this campaign actually touch in a quarter?<br><b style="color: var(--brass); font-weight: 500;">Impact</b> — Massive (3x), High (2x), Medium (1x), Low (0.5x), Minimal (0.25x).<br><b style="color: var(--brass); font-weight: 500;">Confidence</b> — High (100%), Medium (80%), Low (50%) — how sure are you?<br><b style="color: var(--brass); font-weight: 500;">Effort</b> — Person-weeks of work (data + creative + ops).</p>
+    </div>
+    <div class="rice-formula"><b>RICE Score</b> =<br>&nbsp;&nbsp;(Reach × Impact × Confidence)<br>&nbsp;&nbsp;÷ Effort<br><br><span style="color: var(--ink-3);">Higher score → ship it sooner.</span></div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-row">
+      <div class="form-group"><label>Campaign name</label><input type="text" id="rice-name" placeholder="Eid-Al-Adha basket builder" /></div>
+      <div class="form-group"><label>Reach (customers/qtr)</label><input type="number" id="rice-reach" placeholder="50000" class="mono-input" /></div>
+      <div class="form-group"><label>Impact</label><select id="rice-impact"><option value="3">Massive (3x)</option><option value="2" selected>High (2x)</option><option value="1">Medium (1x)</option><option value="0.5">Low (0.5x)</option><option value="0.25">Minimal (0.25x)</option></select></div>
+      <div class="form-group"><label>Confidence</label><select id="rice-conf"><option value="1.0">High (100%)</option><option value="0.8" selected>Medium (80%)</option><option value="0.5">Low (50%)</option></select></div>
+    </div>
+    <div class="form-row split-2">
+      <div class="form-group"><label>Effort (person-weeks)</label><input type="number" id="rice-effort" step="0.5" min="0.5" placeholder="3" class="mono-input" /></div>
+      <div class="form-group"><label>Note (optional)</label><input type="text" id="rice-note" placeholder="Targeting Saudi families · 28-day window" /></div>
+    </div>
+    <div style="display: flex; gap: 12px; margin-top: 8px;">
+      <button class="btn-primary" id="rice-save">Score &amp; add</button>
+      <button class="btn-ghost" id="rice-seed">Load sample campaigns</button>
+    </div>
+  </div>
+
+  <div class="section-head"><h2 class="section-title">Your <em>portfolio</em>, ranked</h2><div class="section-num" id="rice-count">/ 0 campaigns</div></div>
+  <div class="portfolio-table">
+    <div class="pf-row head">
+      <div>Campaign</div>
+      <div style="text-align:center;">Reach</div>
+      <div style="text-align:center;">Impact</div>
+      <div style="text-align:center;">Conf.</div>
+      <div style="text-align:center;">Effort</div>
+      <div style="text-align:center;">RICE</div>
+      <div></div>
+    </div>
+    <div id="rice-rows"></div>
+  </div>
+</div>
+
+<div class="view" id="view-schedule">
+  <div class="hero" style="padding: 64px 0 48px;">
+    <div class="hero-bignum">04</div>
+    <div class="hero-eyebrow"><span>The Calendar</span></div>
+    <h1 class="hero-title" style="font-size: clamp(40px, 5vw, 64px);">A ten-week <em>cadence</em>, weekday evenings &amp; weekends.</h1>
+    <p class="hero-sub">Roughly 7–8 hours per week. Four sessions: two weekday evenings (Tue/Thu, 90 min each), one Saturday deep-work block (3 hrs), one Friday or Sunday review and exercise window (1.5 hrs).</p>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">Weekly <em>rhythm</em></h2><div class="section-num">/ Template</div></div>
+    <div class="week-grid">
+      <div class="week-cell head"></div>
+      <div class="week-cell head"><div class="day">Mon</div></div>
+      <div class="week-cell head"><div class="day">Tue</div></div>
+      <div class="week-cell head"><div class="day">Wed</div></div>
+      <div class="week-cell head"><div class="day">Thu</div></div>
+      <div class="week-cell head"><div class="day">Fri</div></div>
+      <div class="week-cell head"><div class="day">Sat</div></div>
+      <div class="week-cell head"><div class="day">Sun</div></div>
+      <div class="week-cell weeklabel"><span>Standard week</span></div>
+      <div class="week-cell"><div style="font-size:10px; color:var(--ink-4); font-style:italic;">rest</div></div>
+      <div class="week-cell"><div class="session"><div class="s-time">19:30 – 21:00</div><div class="s-title">Theory + reading</div></div></div>
+      <div class="week-cell"><div style="font-size:10px; color:var(--ink-4); font-style:italic;">rest</div></div>
+      <div class="week-cell"><div class="session"><div class="s-time">19:30 – 21:00</div><div class="s-title">Course module</div></div></div>
+      <div class="week-cell"><div class="session weekend"><div class="s-time">10:00 – 11:30</div><div class="s-title">Review + journal</div></div></div>
+      <div class="week-cell"><div class="session exercise"><div class="s-time">09:00 – 12:00</div><div class="s-title">Hands-on exercise on Databricks</div></div></div>
+      <div class="week-cell"><div style="font-size:10px; color:var(--ink-4); font-style:italic;">rest</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">Ten-week <em>map</em></h2><div class="section-num">/ Phase allocation</div></div>
+    <div id="schedule-map" style="display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden;"></div>
+  </div>
+</div>
+
+<div class="view" id="view-log">
+  <div class="hero" style="padding: 64px 0 48px;">
+    <div class="hero-bignum">05</div>
+    <div class="hero-eyebrow"><span>Study Log</span></div>
+    <h1 class="hero-title" style="font-size: clamp(40px, 5vw, 64px);">What you <em>actually</em> did.</h1>
+    <p class="hero-sub">A study log is a memory. Log each session — what you covered, how long, how it felt. The analytics view feeds from this.</p>
+  </div>
+
+  <div class="form-card">
+    <div class="form-row">
+      <div class="form-group"><label>Date</label><input type="date" id="log-date" class="mono-input" /></div>
+      <div class="form-group"><label>Phase</label><select id="log-phase"><option value="P1">P1 · Foundations</option><option value="P2">P2 · Audience Strategy</option><option value="P3">P3 · Campaign Modelling</option><option value="P4">P4 · Measurement &amp; ROI</option><option value="P5">P5 · Strategy Ownership</option><option value="CAP">Capstone</option></select></div>
+      <div class="form-group"><label>Type</label><select id="log-type"><option value="theory">Theory</option><option value="course">Course module</option><option value="exercise">Hands-on exercise</option><option value="review">Review / journal</option><option value="reading">Reading</option></select></div>
+      <div class="form-group"><label>Duration (hrs)</label><input type="number" id="log-duration" step="0.25" min="0.25" max="8" placeholder="1.5" class="mono-input" /></div>
+    </div>
+    <div class="form-row wide"><div class="form-group"><label>Topic / lesson</label><input type="text" id="log-topic" placeholder="e.g. RFM segmentation on UAE POS data" /></div></div>
+    <div class="form-row">
+      <div class="form-group"><label>Mastery (1–5)</label><select id="log-rating"><option value="">—</option><option value="1">1 · Lost</option><option value="2">2 · Following</option><option value="3">3 · Comfortable</option><option value="4">4 · Confident</option><option value="5">5 · Could teach it</option></select></div>
+      <div class="form-group" style="grid-column: span 3;"><label>Notes (optional)</label><input type="text" id="log-notes" placeholder="What clicked? What didn't?" /></div>
+    </div>
+    <div style="display: flex; gap: 12px; margin-top: 8px;">
+      <button class="btn-primary" id="log-save">Add session</button>
+      <button class="btn-ghost" id="log-clear">Clear</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">Recent <em>entries</em></h2><div class="section-num" id="log-count">/ 0 sessions</div></div>
+    <div class="log-entries" id="log-entries"></div>
+  </div>
+</div>
+
+<div class="view" id="view-analytics">
+  <div class="hero" style="padding: 64px 0 48px;">
+    <div class="hero-bignum">06</div>
+    <div class="hero-eyebrow"><span>Analytics</span></div>
+    <h1 class="hero-title" style="font-size: clamp(40px, 5vw, 64px);">Ten weeks of <em>signal</em>, not just hours.</h1>
+    <p class="hero-sub">Time logged, mastery curves, phase-by-phase pace, and a consistency heatmap.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">Cadence &amp; <em>consistency</em></h2><div class="section-num">/ 01</div></div>
+    <div class="chart-grid">
+      <div class="chart-card"><h3>Hours per week</h3><div class="csub">Last 10 weeks · target 7.5h</div><svg class="chart-svg" id="chart-hours"></svg></div>
+      <div class="streak-card"><div class="streak-num" id="big-streak">0</div><div class="streak-label">Day streak</div><div class="streak-meta" id="big-streak-meta">Best: 0 · Last 7 days: 0/7</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">Mastery <em>by phase</em></h2><div class="section-num">/ 02</div></div>
+    <div class="chart-grid">
+      <div class="chart-card"><h3>Average self-rated mastery</h3><div class="csub">By phase · 1 (lost) → 5 (could teach)</div><svg class="chart-svg" id="chart-mastery"></svg></div>
+      <div class="chart-card"><h3>Time allocation</h3><div class="csub">Hours by phase · cumulative</div><svg class="chart-svg" id="chart-allocation"></svg></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">Activity <em>heatmap</em></h2><div class="section-num">/ 03 — Last 12 weeks</div></div>
+    <div class="chart-card">
+      <h3>Daily contribution</h3>
+      <div class="csub">Each cell = one day · darker = more hours</div>
+      <div class="heatmap" id="heatmap"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="swatch" style="background:var(--bg); border:1px solid var(--line);"></div>0h</div>
+        <div class="legend-item"><div class="swatch" style="background:rgba(232,184,90,0.22);"></div>&lt; 1h</div>
+        <div class="legend-item"><div class="swatch" style="background:rgba(232,184,90,0.5);"></div>1–2h</div>
+        <div class="legend-item"><div class="swatch" style="background:rgba(232,184,90,0.78);"></div>2–3h</div>
+        <div class="legend-item"><div class="swatch" style="background:var(--brass);"></div>3h+</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-journal">
+  <div class="hero" style="padding: 64px 0 48px;">
+    <div class="hero-bignum">07</div>
+    <div class="hero-eyebrow"><span>Reflection Journal</span></div>
+    <h1 class="hero-title" style="font-size: clamp(40px, 5vw, 64px);">One entry per <em>phase</em>. Five entries that become a portfolio.</h1>
+    <p class="hero-sub">After each phase, write a few hundred words. Each phase has a guiding prompt drawn from PM discovery practice.</p>
+  </div>
+  <div class="journal-grid" id="journal-grid"></div>
+</div>
+
+<div class="view" id="view-artifacts">
+  <div class="hero" style="padding: 64px 0 48px;">
+    <div class="hero-bignum">08</div>
+    <div class="hero-eyebrow"><span>Artifacts</span></div>
+    <h1 class="hero-title" style="font-size: clamp(40px, 5vw, 64px);">Every query, brief, model and deck — <em>indexed</em>.</h1>
+    <p class="hero-sub">Link work as you produce it. Notion pages, Databricks notebooks, Drive docs, GitHub gists. By Week 10 you'll have a defensible body of work.</p>
+  </div>
+
+  <div class="form-card">
+    <div class="form-row">
+      <div class="form-group"><label>Type</label><select id="art-type"><option value="sql">SQL Query</option><option value="python">Python / Notebook</option><option value="brief">Campaign Brief</option><option value="deck">Deck / Slide</option></select></div>
+      <div class="form-group"><label>Phase</label><select id="art-phase"><option value="P1">P1 · Foundations</option><option value="P2">P2 · Audience Strategy</option><option value="P3">P3 · Campaign Modelling</option><option value="P4">P4 · Measurement &amp; ROI</option><option value="P5">P5 · Strategy Ownership</option><option value="CAP">Capstone</option></select></div>
+      <div class="form-group" style="grid-column: span 2;"><label>Title</label><input type="text" id="art-title" placeholder="e.g. RFM segmentation – UAE hypermarket cohort" /></div>
+    </div>
+    <div class="form-row wide"><div class="form-group"><label>Link or location</label><input type="text" id="art-link" placeholder="https://… or Databricks workspace path" class="mono-input" /></div></div>
+    <button class="btn-primary" id="art-save">Add artifact</button>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">Your <em>portfolio</em></h2><div class="section-num" id="art-count">/ 0 items</div></div>
+    <div class="artifact-grid" id="art-grid"></div>
+  </div>
+</div>
+
+<div class="view" id="view-capstone">
+  <div class="capstone-hero">
+    <div class="capstone-eyebrow">Capstone · Weeks 9–10</div>
+    <h1 class="capstone-title">A complete GCC campaign brief, in PRD form. <em>Yours.</em></h1>
+    <p class="capstone-desc">Pick a real Lulu opportunity — Eid-Al-Adha hypermarket basket-builder for Saudi families, or a Ramadan iftar bundle for UAE expats, or a back-to-school KSA stationery push. Then run it through the full pipeline you've built: hypothesis → segment → model → brief → measurement plan.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">The five <em>stages</em></h2><div class="section-num">/ Capstone structure</div></div>
+    <div class="capstone-stages">
+      <div class="cap-stage"><div class="csn">Stage 01</div><div class="cst">Hypothesis &amp; opportunity</div><div class="csd">Write the hypothesis statement: <em>"We believe that [campaign] for [audience] will [outcome]; we'll know it works when [metric]."</em> Score it with RICE.</div></div>
+      <div class="cap-stage"><div class="csn">Stage 02</div><div class="cst">Build the segment</div><div class="csd">SQL on the gold layer. RFM-derived cohort with country, channel and category logic. Use the JTBD frame to name <em>why</em> this cohort buys.</div></div>
+      <div class="cap-stage"><div class="csn">Stage 03</div><div class="cst">Score &amp; rank</div><div class="csd">Apply propensity or affinity model. Produce ranked customer × offer matrix. Hold out a randomised control cell for incrementality.</div></div>
+      <div class="cap-stage"><div class="csn">Stage 04</div><div class="cst">PRD-style brief</div><div class="csd">Two-page brief: problem, solution, success metrics, scope, out-of-scope, dependencies. GenAI-drafted, human-edited.</div></div>
+      <div class="cap-stage"><div class="csn">Stage 05</div><div class="cst">Measurement plan</div><div class="csd">North star + guardrail KPIs, attribution window, control vs treatment design, post-campaign reporting query template.</div></div>
+    </div>
+
+    <div class="exercise-block" style="margin-top: 32px;">
+      <div class="exercise-tag">The Deliverable</div>
+      <div class="exercise-title">A defensible body of work</div>
+      <p class="exercise-desc">By the end of Week 10 you should have: (1) a documented Databricks notebook that produces the segment and target list, (2) a two-page PRD-style brief in your house style, (3) a measurement plan with named KPIs and a query template, (4) a 6–8 slide narrative deck you could present to a marketing lead.</p>
+      <div class="exercise-deliverable"><b>Success criterion:</b> a marketing partner reads the brief and can act on it without needing to come back to you with clarifying questions.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">GenAI <em>integration</em></h2><div class="section-num">/ How to use it well</div></div>
+    <div class="genai-block">
+      <div class="genai-tag">Capstone GenAI workflow</div>
+      <ul class="genai-list">
+        <li>Once your segment is built, paste the SQL definition + summary stats into Claude / ChatGPT and prompt it to draft the audience rationale and JTBD framing for the brief.</li>
+        <li>Take your top-scored product list and ask the model to generate three personalised message variants per top segment — Arabic and English.</li>
+        <li>Feed the campaign hypothesis into the model and ask it to surface the three most likely failure modes — pre-mortem before launch.</li>
+        <li>After the campaign launches, feed the daily KPI pull into the model and ask for a 200-word commentary suitable for a stakeholder email.</li>
+        <li>Generate synthetic customer profiles to stress-test your model against edge cases before the real activation.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note container">
+  <p>"Strategy is the discipline of saying no to good ideas in service of a great one." &nbsp;—&nbsp; <em>your own marginalia, eventually</em></p>
+</div>
+
+</div>
+
+<script>
+const CURRICULUM = [
+  {
+    id: 'P1', num: '01', color: 'var(--p1)',
+    title: 'Foundations',
+    sub: 'GCC retail calendar, campaign types, structure & budget logic',
+    weeks: '1–2', hours: '15h',
+    objective: 'Build the strategist\'s mental model — what a campaign actually is, how money flows, and why the GCC retail year is unique.',
+    pmFramework: {
+      tag: 'PM Framework · MoSCoW + RICE',
+      title: 'Prioritising the campaign portfolio',
+      desc: 'A retail year contains 30+ campaign opportunities and you can only run a handful well. MoSCoW (Must/Should/Could/Won\'t) helps you cut, RICE helps you rank. You\'ll use both in the Portfolio tab.',
+      formula: 'RICE = (Reach × Impact × Confidence) ÷ Effort\nMoSCoW = Must / Should / Could / Won\'t Have'
+    },
+    lessons: [
+      { t: 'GCC retail seasonality', sub: 'Ramadan, Eid-Al-Fitr, Eid-Al-Adha, National Day, school cycles by country', src: 'Reading + Lulu sales data', time: '2.5h' },
+      { t: 'Campaign taxonomy', sub: 'Acquisition vs retention vs reactivation vs upsell vs lapsed-recovery', src: 'Coursera · Marketing Analytics', time: '2.5h' },
+      { t: 'Budget mechanics', sub: 'CPM, CPC, CPA, ROAS, breakeven incremental margin logic', src: 'DataCamp · Marketing Analytics', time: '2h' },
+      { t: 'Channel mix in GCC', sub: 'WhatsApp, SMS, in-store, app push, programmatic — what works where', src: 'Industry reports + reading', time: '2h' },
+      { t: 'Calendar planning craft', sub: 'How to read a marketing calendar, dependencies, lead times', src: 'Internal artefacts + reading', time: '1h' },
+    ],
+    exercise: {
+      title: 'The Lulu GCC calendar audit + portfolio',
+      desc: 'Pull the last 18 months of UAE POS transactions. Identify the top 5 weeks by revenue, basket size, and new customer acquisition. Map to the GCC calendar. Then RICE-score 8 candidate campaigns for the next quarter.',
+      del: '<b>Output:</b> Databricks notebook + a one-page seasonality memo + a populated RICE portfolio.'
+    },
+    genai: [
+      'Use GenAI to summarise your seasonality findings into a stakeholder-friendly paragraph.',
+      'Ask GenAI to suggest three campaign archetypes for this season — then critique its answer with your data.',
+      'Have GenAI generate the impact / confidence rationale text for each RICE score.'
+    ]
+  },
+  {
+    id: 'P2', num: '02', color: 'var(--p2)',
+    title: 'Audience Strategy',
+    sub: 'RFM/CLV segmentation, cross-country GCC nuances, targeting logic',
+    weeks: '3–4', hours: '15h',
+    objective: 'Move from "who is the customer" to "which customer, which moment, which message" — with defensible cohort logic grounded in Jobs-to-be-Done.',
+    pmFramework: {
+      tag: 'PM Framework · Jobs-to-be-Done + Hypothesis',
+      title: 'Why this cohort hires Lulu',
+      desc: 'Demographic segments describe people; JTBD describes the job they\'re trying to get done. "A KSA mother prepping for Eid-Al-Adha is hiring her hypermarket to make her family proud at the gathering." That framing changes the offer, the channel, the timing.',
+      formula: 'JTBD = "When [situation], I want to [motivation], so I can [outcome]"\nHypothesis = "We believe [audience] will [behaviour] when given [offer]"'
+    },
+    lessons: [
+      { t: 'RFM segmentation theory', sub: 'Recency, frequency, monetary — the assumptions and the failure modes', src: 'Coursera · Customer Analytics (Wharton)', time: '3h' },
+      { t: 'CLV and predictive lifetime value', sub: 'Historical vs predictive CLV, BG/NBD basics', src: 'DataCamp · Customer Analytics', time: '3h' },
+      { t: 'Jobs-to-be-Done for retail', sub: 'Functional, emotional, social jobs — and how they show up in basket data', src: 'Reading · Christensen', time: '2h' },
+      { t: 'GCC segmentation nuances', sub: 'Expat vs national, salary cycle effects, Ramadan basket shifts by country', src: 'Internal data + market reports', time: '2h' },
+      { t: 'Loyalty segments at Lulu', sub: 'Happiness card cohorts, lhrdate flags, latent vs active members', src: 'Hands-on Databricks', time: '2.5h' },
+      { t: 'Targeting frameworks', sub: 'Look-alike, propensity-tier, behavioural triggers, exclusion logic', src: 'Reading + course supplement', time: '1.5h' },
+    ],
+    exercise: {
+      title: 'A four-quadrant cohort with a JTBD card per cohort',
+      desc: 'Build an RFM segmentation on UAE POS data. Cross it with loyalty status (lhrdate IS NOT NULL) and country. Identify the top 4 cohorts for an Eid-Al-Adha grocery basket campaign. For each, write a JTBD card and a hypothesis.',
+      del: '<b>Output:</b> SQL query + a segment definition table + 4 JTBD cards.'
+    },
+    genai: [
+      'Feed your cohort definitions into GenAI and ask it to draft the audience rationale + JTBD card for each.',
+      'Generate three messaging hypotheses per cohort — then sanity-check against your loyalty data.',
+      'Ask GenAI which of your four cohorts is most likely to be wrong, and why.'
+    ]
+  },
+  {
+    id: 'P3', num: '03', color: 'var(--p3)',
+    title: 'Campaign Data Modelling',
+    sub: 'Propensity models, affinity scoring, uplift / test-control design',
+    weeks: '5–6', hours: '17h',
+    objective: 'Where your data science background becomes a strategic weapon. Models that don\'t just predict, but persuade — and the experimental rigour to prove they did.',
+    pmFramework: {
+      tag: 'PM Framework · Opportunity Solution Tree',
+      title: 'From outcome to model choice',
+      desc: 'Don\'t pick a model and look for problems — start with the desired outcome, branch into opportunities, then into solutions. The tree disciplines you to consider non-model interventions before reaching for the heavy machinery.',
+      formula: 'Outcome\n├── Opportunity 1 → Solution A (model) | Solution B (creative)\n└── Opportunity 2 → Solution C (offer) | Solution D (channel)'
+    },
+    lessons: [
+      { t: 'Propensity modelling fundamentals', sub: 'Logistic regression, gradient boosting, calibration, drift', src: 'DataCamp · Predictive Analytics', time: '3h' },
+      { t: 'Affinity scoring deep-dive', sub: 'Extending your hybrid recommender to campaign offer ranking', src: 'Hands-on Python', time: '3h' },
+      { t: 'Uplift modelling', sub: 'Treatment effect estimation, two-model approach, transformed outcome', src: 'Coursera · Causal Inference for Marketing', time: '3.5h' },
+      { t: 'Test/control design', sub: 'Power calculation, holdout sizing, randomisation in retail constraints', src: 'Reading + worked examples', time: '2.5h' },
+      { t: 'Synthetic data for pre-launch testing', sub: 'Generating realistic customer behaviour to validate model behaviour', src: 'GenAI + Python', time: '2h' },
+      { t: 'Opportunity Solution Tree practice', sub: 'Branch from a real Lulu outcome to candidate model + non-model solutions', src: 'Workshop format', time: '1.5h' },
+    ],
+    exercise: {
+      title: 'A propensity-ranked target list with a holdout',
+      desc: 'Pick a category (e.g. premium chocolates for Eid). Draw the Opportunity Solution Tree first. Then build a propensity-to-purchase model. Output a ranked customer list with a 10% randomised holdout.',
+      del: '<b>Output:</b> Python notebook + ranked CSV + a one-page experimental design memo + the OST diagram.'
+    },
+    genai: [
+      'Use GenAI to generate synthetic customer profiles for edge cases and test how your model handles them.',
+      'Have GenAI critique your test/control design.',
+      'Ask GenAI to generate three alternative branches for your Opportunity Solution Tree you might have missed.'
+    ]
+  },
+  {
+    id: 'P4', num: '04', color: 'var(--p4)',
+    title: 'Measurement & ROI',
+    sub: 'KPI frameworks, offline attribution, post-campaign reporting in Databricks',
+    weeks: '7–8', hours: '15h',
+    objective: 'Build the muscle that separates analysts from strategists: knowing what to measure before the campaign launches, and what story to tell after.',
+    pmFramework: {
+      tag: 'PM Framework · North Star + Guardrails',
+      title: 'One metric, three guardrails, no exceptions',
+      desc: 'Every campaign gets ONE primary metric, 2–3 guardrail metrics that must not break, and diagnostic metrics for learning. State all of them BEFORE launch. This is what stops post-hoc rationalisation.',
+      formula: 'North Star    → the one number that defines win/lose\nGuardrails    → must-not-break thresholds (2–3)\nDiagnostics   → for understanding why (5–8)'
+    },
+    lessons: [
+      { t: 'KPI hierarchies', sub: 'North star, primary, guardrail, diagnostic — and how to choose', src: 'Reading · Reforge / Lenny', time: '2h' },
+      { t: 'Offline attribution methods', sub: 'Matched control, difference-in-differences, geo-lift basics', src: 'Coursera · Marketing Measurement', time: '3.5h' },
+      { t: 'Incrementality vs reported revenue', sub: 'Why ROAS lies, how to talk about lift instead', src: 'Reading + case studies', time: '2.5h' },
+      { t: 'Funnel framework for retail campaigns', sub: 'Reach → engagement → footfall/click → purchase → repeat', src: 'Reading + worked example', time: '1.5h' },
+      { t: 'Building a post-campaign report', sub: 'Standard template, stakeholder-grade narrative, when to caveat', src: 'Hands-on Databricks', time: '3.5h' },
+      { t: 'Reading your own results honestly', sub: 'Multiple comparisons, p-hacking, narrative pressure', src: 'Reading · Statistics Done Wrong', time: '2h' },
+    ],
+    exercise: {
+      title: 'Reverse-engineer a Lulu campaign with the NSM framework',
+      desc: 'Pick a past Lulu campaign. Define what the North Star, guardrails, and diagnostics SHOULD have been. Build the post-campaign report you wish had been written.',
+      del: '<b>Output:</b> Databricks query + a two-page report. Notice what was missing in the original measurement plan.'
+    },
+    genai: [
+      'Pipe your query results into GenAI and ask for a 200-word executive summary.',
+      'Use GenAI to draft three competing narratives from the same data — then pick the most defensible.',
+      'Ask GenAI to critique your guardrail choices.'
+    ]
+  },
+  {
+    id: 'P5', num: '05', color: 'var(--p5)',
+    title: 'Strategy Ownership',
+    sub: 'PRD-style briefs, stakeholder communication, presenting data as strategy',
+    weeks: '9–10', hours: '13h',
+    objective: 'The final shift. Stop being the person who delivers the analysis; become the person who decides what gets done with it.',
+    pmFramework: {
+      tag: 'PM Framework · PRD + RACI',
+      title: 'A campaign brief is a Product Requirements Document',
+      desc: 'A great brief reads like a great PRD: explicit problem statement, defined audience, clear success metrics, named out-of-scope, identified dependencies, and a RACI for who owns what.',
+      formula: 'PRD sections: Problem · Solution · Success Metrics · Scope · Out-of-Scope · Dependencies\nRACI: Responsible · Accountable · Consulted · Informed'
+    },
+    lessons: [
+      { t: 'The PRD as a campaign brief', sub: 'Anatomy of a great brief, what to put in, what to leave out', src: 'Reading + real PRD examples', time: '2.5h' },
+      { t: 'Stakeholder management for analysts', sub: 'Working with marketing leads, category buyers · RACI in practice', src: 'Reading + reflection', time: '2h' },
+      { t: 'Presenting data as strategy', sub: 'The art of the one-chart story, narrative arc in a deck', src: 'Reading · Storytelling with Data', time: '3h' },
+      { t: 'Defending a recommendation', sub: 'Anticipating pushback, when to hold the line, when to compromise', src: 'Reading + role-play', time: '2h' },
+      { t: 'Building a personal POV', sub: 'How a strategist develops opinions worth listening to', src: 'Reflection + journaling', time: '1.5h' },
+      { t: 'Capstone integration', sub: 'Pull all five phases into one coherent body of work', src: 'Capstone work', time: '2h' },
+    ],
+    exercise: {
+      title: 'Write the PRD-style brief you wish you\'d been given',
+      desc: 'Pick the next major Lulu GCC moment. Write the campaign brief from scratch as a one-page PRD: problem, solution, audience, North Star, guardrails, scope, out-of-scope, dependencies, RACI.',
+      del: '<b>Output:</b> A one- to two-page PRD-style brief in your house style. This becomes the spine of your capstone.'
+    },
+    genai: [
+      'Draft each PRD section with GenAI as a first pass — then rewrite the parts that don\'t feel like you.',
+      'Use GenAI to generate the 3 hardest pushback questions a marketing lead would ask.',
+      'Ask GenAI to identify the weakest section of your brief.'
+    ]
+  }
+];
+
+const JOURNAL_PROMPTS = {
+  P1: 'What did the GCC retail calendar reveal that surprised you? Which of your RICE-scored campaigns did you almost rank too high — and why?',
+  P2: 'Pick one of your four cohorts. Write its JTBD card from scratch in your own voice. What\'s the job they\'re hiring Lulu to do?',
+  P3: 'Where in your Opportunity Solution Tree did you reach for a model when a simpler intervention would have done? What does that tell you about your defaults?',
+  P4: 'Write the post-campaign commentary for your reverse-engineered Lulu campaign — but make it the version you would defend to a sceptical CFO.',
+  P5: 'How has your idea of "what a strategist does" changed across the ten weeks? What\'s the smallest concrete behaviour change you\'ll take into your next 1:1?',
+  CAP: 'The capstone is done. What is the one decision in this brief you would defend even if everyone in the room disagreed — and why?'
+};
+
+const KEY = { lessons: 'state:lessons', ratings: 'state:ratings', log: 'state:log', artifacts: 'state:artifacts', journal: 'state:journal', rice: 'state:rice' };
+let state = { lessons: {}, ratings: {}, log: [], artifacts: [], journal: {}, rice: [] };
+
+async function loadState() {
+  for (const [k, key] of Object.entries(KEY)) {
+    try { const r = await window.storage.get(key); if (r && r.value) state[k] = JSON.parse(r.value); } catch (e) {}
+  }
+}
+async function saveState(k) { try { await window.storage.set(KEY[k], JSON.stringify(state[k])); } catch (e) { console.error('save failed', e); } }
+
+function animateHeroTitle() {
+  const title = document.getElementById('hero-title-target');
+  if (!title) return;
+  const phrases = [
+    { text: 'From data scientist to ', em: false },
+    { text: 'campaign strategist', em: true },
+    { text: ', in ten weeks of disciplined practice across the GCC.', em: false }
+  ];
+  let wordIdx = 0;
+  title.innerHTML = phrases.map(p => {
+    const open = p.em ? '<em>' : '';
+    const close = p.em ? '</em>' : '';
+    return p.text.split(' ').map(w => {
+      if (!w) return '';
+      const span = `${open}<span class="word" style="animation-delay:${0.05 + wordIdx * 0.04}s">${w}</span>${close}`;
+      wordIdx++;
+      return span;
+    }).join(' ');
+  }).join('');
+}
+
+const cursor = document.getElementById('cursor');
+let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+function animateCursor() {
+  glowX += (mouseX - glowX) * 0.08;
+  glowY += (mouseY - glowY) * 0.08;
+  cursor.style.left = glowX + 'px';
+  cursor.style.top = glowY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+function moveNavIndicator() {
+  const active = document.querySelector('.nav-tab.active');
+  const indicator = document.getElementById('nav-indicator');
+  if (!active || !indicator) return;
+  const tabsRect = document.getElementById('nav-tabs').getBoundingClientRect();
+  const r = active.getBoundingClientRect();
+  indicator.style.left = (r.left - tabsRect.left) + 'px';
+  indicator.style.width = r.width + 'px';
+}
+
+document.querySelectorAll('.nav-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    btn.classList.add('active');
+    moveNavIndicator();
+    document.getElementById('view-' + btn.dataset.view).classList.add('active');
+    if (btn.dataset.view === 'analytics') renderAnalytics();
+    if (btn.dataset.view === 'overview') { renderOverview(); animateHeroTitle(); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+window.addEventListener('scroll', () => {
+  const tb = document.getElementById('topbar');
+  if (window.scrollY > 40) tb.classList.add('scrolled');
+  else tb.classList.remove('scrolled');
+});
+
+function updateClock() {
+  const now = new Date();
+  const opts = { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
+  document.getElementById('clock').textContent = now.toLocaleString('en-GB', opts).toUpperCase();
+}
+setInterval(updateClock, 30000);
+
+function animateValue(el, start, end, duration, suffix = '') {
+  const range = end - start;
+  if (range === 0) { el.innerHTML = end + suffix; return; }
+  const startTime = performance.now();
+  function step(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = start + range * eased;
+    if (Number.isInteger(end) && Number.isInteger(start)) el.innerHTML = Math.floor(current) + suffix;
+    else el.innerHTML = current.toFixed(1) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function renderPhases(targetId) {
+  const target = document.getElementById(targetId);
+  target.innerHTML = '';
+  CURRICULUM.forEach((phase) => {
+    const lessonKeys = phase.lessons.map((_, i) => `${phase.id}-${i}`);
+    const completed = lessonKeys.filter(k => state.lessons[k]).length;
+    const pct = Math.round((completed / phase.lessons.length) * 100);
+    const isComplete = completed === phase.lessons.length;
+    const phaseEl = document.createElement('div');
+    phaseEl.className = 'phase' + (isComplete ? ' complete' : '');
+    phaseEl.style.setProperty('--phase-color', phase.color);
+    const head = document.createElement('div');
+    head.className = 'phase-head';
+    head.innerHTML = `
+      <div class="phase-num">${phase.num}</div>
+      <div class="phase-title-block"><div class="phase-title">${phase.title}</div><div class="phase-sub">${phase.sub}</div></div>
+      <div class="phase-progress"><div class="phase-progress-bar" style="--p:${pct}%"></div><div class="phase-progress-num mono">${completed}/${phase.lessons.length}</div></div>
+      <div class="phase-hours mono">Wk ${phase.weeks} · ${phase.hours}</div>
+      <div class="phase-toggle">+</div>
+    `;
+    head.addEventListener('click', () => phaseEl.classList.toggle('open'));
+    const body = document.createElement('div');
+    body.className = 'phase-body';
+    body.innerHTML = `
+      <div class="phase-meta">
+        <div class="phase-meta-item"><div class="l">Objective</div><div class="v">${phase.objective}</div></div>
+        <div class="phase-meta-item"><div class="l">Cadence</div><div class="v">Weeks ${phase.weeks} · ${phase.hours} total</div></div>
+        <div class="phase-meta-item"><div class="l">Lessons</div><div class="v">${phase.lessons.length} modules + 1 exercise</div></div>
+      </div>
+      <div class="phase-section-title">PM Framework for this phase</div>
+      <div class="pm-block">
+        <div class="pm-tag">${phase.pmFramework.tag}</div>
+        <div class="pm-title">${phase.pmFramework.title}</div>
+        <div class="pm-desc">${phase.pmFramework.desc}</div>
+        <div class="pm-formula">${phase.pmFramework.formula.replace(/\n/g, '<br>')}</div>
+      </div>
+      <div class="phase-section-title">Lessons</div>
+      <div class="lessons">
+        ${phase.lessons.map((l, i) => {
+          const k = `${phase.id}-${i}`;
+          const checked = state.lessons[k] ? 'checked' : '';
+          const rating = state.ratings[k] || 0;
+          const dots = [1,2,3,4,5].map(n => `<div class="dot ${n <= rating ? 'on' : ''}" data-key="${k}" data-rate="${n}"></div>`).join('');
+          return `<div class="lesson"><div class="lesson-check ${checked}" data-key="${k}"></div><div class="lesson-title">${l.t}<span class="sub">${l.sub}</span></div><div class="lesson-source">${l.src}</div><div class="lesson-time">${l.time}</div><div class="lesson-rate">${dots}</div></div>`;
+        }).join('')}
+      </div>
+      <div class="phase-section-title">Phase Exercise</div>
+      <div class="exercise-block">
+        <div class="exercise-tag">Hands-on · Real Lulu data</div>
+        <div class="exercise-title">${phase.exercise.title}</div>
+        <p class="exercise-desc">${phase.exercise.desc}</p>
+        <div class="exercise-deliverable">${phase.exercise.del}</div>
+      </div>
+      <div class="genai-block">
+        <div class="genai-tag">GenAI Layer</div>
+        <ul class="genai-list">${phase.genai.map(g => `<li>${g}</li>`).join('')}</ul>
+      </div>
+    `;
+    phaseEl.appendChild(head);
+    phaseEl.appendChild(body);
+    target.appendChild(phaseEl);
+  });
+  target.querySelectorAll('.lesson-check').forEach(el => {
+    el.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const k = el.dataset.key;
+      state.lessons[k] = !state.lessons[k];
+      el.classList.toggle('checked');
+      await saveState('lessons');
+      renderPhases('phases-overview'); renderPhases('phases-full'); renderOverview();
+    });
+  });
+  target.querySelectorAll('.lesson-rate .dot').forEach(el => {
+    el.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const k = el.dataset.key;
+      const r = parseInt(el.dataset.rate);
+      state.ratings[k] = state.ratings[k] === r ? 0 : r;
+      await saveState('ratings');
+      renderPhases('phases-overview'); renderPhases('phases-full'); renderOverview();
+    });
+  });
+}
+
+function renderOverview() {
+  const totalLessons = CURRICULUM.reduce((s, p) => s + p.lessons.length, 0);
+  const completed = Object.values(state.lessons).filter(Boolean).length;
+  const lessonPct = Math.round(completed / totalLessons * 100);
+  const lEl = document.getElementById('s-lessons');
+  const prevL = parseInt(lEl.textContent) || 0;
+  if (completed !== prevL) animateValue(lEl, prevL, completed, 800, `<span class="unit">/ ${totalLessons}</span>`);
+  else lEl.innerHTML = `${completed}<span class="unit">/ ${totalLessons}</span>`;
+  document.getElementById('s-lessons-bar').style.setProperty('--pct', lessonPct + '%');
+  document.getElementById('s-lessons-d').textContent = completed === 0 ? 'Begin Phase 01 to unlock' : `${lessonPct}% complete`;
+  document.getElementById('s-lessons-d').className = completed > 0 ? 'stat-delta' : 'stat-delta neutral';
+
+  const totalHours = state.log.reduce((s, e) => s + parseFloat(e.duration || 0), 0);
+  const TARGET = 75;
+  const hEl = document.getElementById('s-hours');
+  const prevH = parseFloat(hEl.textContent) || 0;
+  if (totalHours !== prevH) animateValue(hEl, prevH, totalHours, 800, `<span class="unit">h</span>`);
+  else hEl.innerHTML = `${totalHours.toFixed(1)}<span class="unit">h</span>`;
+  document.getElementById('s-hours-bar').style.setProperty('--pct', Math.min(100, totalHours / TARGET * 100) + '%');
+  const now = new Date();
+  const weekAgo = new Date(now.getTime() - 7 * 86400000);
+  const wkH = state.log.filter(e => new Date(e.date) >= weekAgo).reduce((s, e) => s + parseFloat(e.duration || 0), 0);
+  document.getElementById('s-hours-d').textContent = `${wkH.toFixed(1)}h this week · target 7.5h`;
+  document.getElementById('s-hours-d').className = wkH >= 7.5 ? 'stat-delta' : (wkH > 0 ? 'stat-delta warn' : 'stat-delta neutral');
+
+  const streak = computeStreak();
+  document.getElementById('s-streak').innerHTML = `${streak.current}<span class="unit">${streak.current === 1 ? 'day' : 'days'}</span>`;
+  document.getElementById('s-streak-bar').style.setProperty('--pct', Math.min(100, streak.current / 14 * 100) + '%');
+  document.getElementById('s-streak-d').textContent = streak.current > 0 ? `Best so far: ${streak.best} days` : 'Log your first session';
+  document.getElementById('s-streak-d').className = streak.current >= 3 ? 'stat-delta' : 'stat-delta neutral';
+
+  const ratings = Object.values(state.ratings).filter(r => r > 0);
+  const masteryAvg = ratings.length ? (ratings.reduce((s, r) => s + r, 0) / ratings.length) : 0;
+  document.getElementById('s-mastery').innerHTML = ratings.length ? `${masteryAvg.toFixed(1)}<span class="unit">/ 5</span>` : `—<span class="unit">/ 5</span>`;
+  document.getElementById('s-mastery-bar').style.setProperty('--pct', masteryAvg / 5 * 100 + '%');
+  document.getElementById('s-mastery-d').textContent = ratings.length ? `Across ${ratings.length} lesson${ratings.length === 1 ? '' : 's'}` : 'Rate lessons to populate';
+  document.getElementById('s-mastery-d').className = ratings.length ? 'stat-delta' : 'stat-delta neutral';
+}
+
+function computeStreak() {
+  if (!state.log.length) return { current: 0, best: 0 };
+  const days = new Set(state.log.map(e => e.date));
+  let current = 0, best = 0, run = 1;
+  const today = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  let cur = days.has(today) ? new Date() : (days.has(yesterday) ? new Date(Date.now() - 86400000) : null);
+  if (cur) {
+    while (true) {
+      const d = cur.toISOString().slice(0, 10);
+      if (days.has(d)) { current++; cur = new Date(cur.getTime() - 86400000); }
+      else break;
+    }
+  }
+  const sortedAsc = [...days].sort();
+  for (let i = 1; i < sortedAsc.length; i++) {
+    const prev = new Date(sortedAsc[i - 1]);
+    const curD = new Date(sortedAsc[i]);
+    if ((curD - prev) === 86400000) run++; else run = 1;
+    if (run > best) best = run;
+  }
+  best = Math.max(best, current, 1);
+  return { current, best };
+}
+
+function renderScheduleMap() {
+  const map = document.getElementById('schedule-map');
+  const phaseSchedule = [
+    { wk: 1, p: 'P1', t: 'Foundations · Module 1', e: 'GCC calendar reading + Coursera intro' },
+    { wk: 2, p: 'P1', t: 'Foundations · Module 2 + RICE Portfolio Exercise', e: 'Calendar audit on UAE POS data' },
+    { wk: 3, p: 'P2', t: 'Audience Strategy · RFM + JTBD', e: 'Wharton Customer Analytics modules' },
+    { wk: 4, p: 'P2', t: 'Audience Strategy · CLV + Cohort Exercise', e: 'Four-quadrant cohort with JTBD cards' },
+    { wk: 5, p: 'P3', t: 'Modelling · Propensity + Affinity', e: 'Extend hybrid recommender' },
+    { wk: 6, p: 'P3', t: 'Modelling · Uplift + OST + Exercise', e: 'Propensity-ranked target list with holdout' },
+    { wk: 7, p: 'P4', t: 'Measurement · KPIs (NSM) + Attribution', e: 'Coursera Marketing Measurement' },
+    { wk: 8, p: 'P4', t: 'Measurement · Reporting + Exercise', e: 'Reverse-engineer a Lulu campaign' },
+    { wk: 9, p: 'P5+CAP', t: 'Ownership + Capstone Stage 1–3', e: 'PRD writing + capstone segment build' },
+    { wk: 10, p: 'P5+CAP', t: 'Capstone Stage 4–5 + Final', e: 'Brief, measurement plan, presentation deck' },
+  ];
+  const colors = { P1: 'var(--p1)', P2: 'var(--p2)', P3: 'var(--p3)', P4: 'var(--p4)', P5: 'var(--p5)', 'P5+CAP': 'var(--pc)' };
+  map.innerHTML = phaseSchedule.map((w, i) => `
+    <div class="sched-row" style="background: var(--bg-2); padding: 22px 30px; display: grid; grid-template-columns: 90px 90px 1fr 2fr; gap: 26px; align-items: center; transition: all 0.3s; border-left: 3px solid transparent; opacity: 0; transform: translateX(-12px); animation: slideIn 0.4s ${i * 0.06}s ease forwards;" data-color="${colors[w.p]}">
+      <div class="mono" style="font-size: 11px; color: var(--ink-3); letter-spacing: 0.14em; font-weight: 500;">WEEK ${String(w.wk).padStart(2,'0')}</div>
+      <div class="mono" style="font-size: 10px; color: ${colors[w.p]}; letter-spacing: 0.14em; font-weight: 700;">${w.p}</div>
+      <div style="font-family: 'Fraunces', serif; font-size: 18px; color: var(--ink); font-weight: 400;">${w.t}</div>
+      <div style="font-size: 13px; color: var(--ink-3); font-weight: 300;">${w.e}</div>
+    </div>
+  `).join('');
+  map.querySelectorAll('.sched-row').forEach(row => {
+    row.addEventListener('mouseenter', () => { row.style.background = 'var(--bg-3)'; row.style.borderLeftColor = row.dataset.color; row.style.transform = 'translateX(8px)'; });
+    row.addEventListener('mouseleave', () => { row.style.background = 'var(--bg-2)'; row.style.borderLeftColor = 'transparent'; row.style.transform = 'translateX(0)'; });
+  });
+}
+
+document.getElementById('log-date').valueAsDate = new Date();
+document.getElementById('log-save').addEventListener('click', async () => {
+  const date = document.getElementById('log-date').value;
+  const phase = document.getElementById('log-phase').value;
+  const type = document.getElementById('log-type').value;
+  const topic = document.getElementById('log-topic').value.trim();
+  const duration = parseFloat(document.getElementById('log-duration').value);
+  const rating = document.getElementById('log-rating').value;
+  const notes = document.getElementById('log-notes').value.trim();
+  if (!date || !topic || !duration || isNaN(duration)) { alert('Please fill date, topic and duration.'); return; }
+  state.log.unshift({ id: 'log_' + Date.now(), date, phase, type, topic, duration, rating, notes });
+  await saveState('log');
+  ['log-topic','log-duration','log-notes','log-rating'].forEach(id => document.getElementById(id).value = '');
+  renderLog(); renderOverview();
+});
+document.getElementById('log-clear').addEventListener('click', () => {
+  ['log-topic','log-duration','log-notes','log-rating'].forEach(id => document.getElementById(id).value = '');
+});
+
+function renderLog() {
+  const target = document.getElementById('log-entries');
+  document.getElementById('log-count').textContent = `/ ${state.log.length} session${state.log.length === 1 ? '' : 's'}`;
+  if (!state.log.length) { target.innerHTML = '<div class="empty-state">No sessions logged yet. Start with your first today.</div>'; return; }
+  const phaseTitle = { P1: 'Foundations', P2: 'Audience', P3: 'Modelling', P4: 'Measurement', P5: 'Ownership', CAP: 'Capstone' };
+  target.innerHTML = state.log.map((e, i) => {
+    const dots = [1,2,3,4,5].map(n => `<div class="dot ${n <= parseInt(e.rating || 0) ? 'on' : ''}"></div>`).join('');
+    const dateStr = new Date(e.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).toUpperCase();
+    return `<div class="log-entry" style="animation-delay: ${i * 0.04}s"><div class="e-date">${dateStr}</div><div class="e-topic"><div class="e-phase">${e.phase} · ${phaseTitle[e.phase] || ''}</div>${e.topic}${e.notes ? `<div style="font-size:12px; color:var(--ink-3); margin-top:6px; font-style:italic; font-weight:300;">${e.notes}</div>` : ''}</div><div class="e-dur">${parseFloat(e.duration).toFixed(2)} h</div><div class="e-rating">${dots}</div><div class="e-type">${e.type}</div><button class="e-del" data-id="${e.id}">×</button></div>`;
+  }).join('');
+  target.querySelectorAll('.e-del').forEach(b => {
+    b.addEventListener('click', async () => {
+      if (!confirm('Delete this entry?')) return;
+      state.log = state.log.filter(x => x.id !== b.dataset.id);
+      await saveState('log'); renderLog(); renderOverview();
+    });
+  });
+}
+
+function renderAnalytics() {
+  drawHoursChart(); drawMasteryChart(); drawAllocationChart(); drawHeatmap();
+  const s = computeStreak();
+  const bigEl = document.getElementById('big-streak');
+  const prev = parseInt(bigEl.textContent) || 0;
+  if (s.current !== prev) animateValue(bigEl, prev, s.current, 1000);
+  else bigEl.textContent = s.current;
+  const today = new Date();
+  let active = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today.getTime() - i * 86400000).toISOString().slice(0, 10);
+    if (state.log.some(e => e.date === d)) active++;
+  }
+  document.getElementById('big-streak-meta').textContent = `Best: ${s.best} · Last 7 days: ${active}/7 active`;
+}
+
+function drawHoursChart() {
+  const svg = document.getElementById('chart-hours');
+  const W = svg.clientWidth || 600, H = 280;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const padL = 48, padR = 22, padT = 28, padB = 40;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const weeks = 10;
+  const today = new Date();
+  const data = Array(weeks).fill(0);
+  state.log.forEach(e => {
+    const d = new Date(e.date);
+    const diff = Math.floor((today - d) / (7 * 86400000));
+    if (diff >= 0 && diff < weeks) data[weeks - 1 - diff] += parseFloat(e.duration);
+  });
+  const max = Math.max(8, ...data);
+  const bw = cw / weeks * 0.68;
+  const bg = cw / weeks * 0.32;
+  let html = `<defs>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd47a"/><stop offset="100%" stop-color="#b8862e"/></linearGradient>
+    <linearGradient id="barGradGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b5dca8"/><stop offset="100%" stop-color="#6b9560"/></linearGradient>
+  </defs>`;
+  [0, 2, 4, 6, 8].forEach(v => {
+    const y = padT + ch - (v / max) * ch;
+    html += `<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="#2e2546" stroke-width="1"/>`;
+    html += `<text x="${padL - 12}" y="${y + 4}" fill="#6b6280" font-family="JetBrains Mono" font-size="10" text-anchor="end">${v}h</text>`;
+  });
+  const ty = padT + ch - (7.5 / max) * ch;
+  html += `<line x1="${padL}" x2="${W - padR}" y1="${ty}" y2="${ty}" stroke="#e8b85a" stroke-width="1.5" stroke-dasharray="4,6" opacity="0.7"/>`;
+  html += `<text x="${W - padR}" y="${ty - 7}" fill="#e8b85a" font-family="JetBrains Mono" font-size="10" text-anchor="end" opacity="0.85">target 7.5h</text>`;
+  data.forEach((v, i) => {
+    const x = padL + i * (cw / weeks) + bg / 2;
+    const h = (v / max) * ch;
+    const y = padT + ch - h;
+    const fill = v >= 7.5 ? 'url(#barGradGreen)' : v > 0 ? 'url(#barGrad)' : '#2e2546';
+    html += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${fill}" opacity="${v > 0 ? 0.95 : 0.4}" rx="2"><animate attributeName="height" from="0" to="${h}" dur="0.8s" fill="freeze" begin="${i * 0.05}s" calcMode="spline" keySplines="0.16 1 0.3 1"/><animate attributeName="y" from="${padT + ch}" to="${y}" dur="0.8s" fill="freeze" begin="${i * 0.05}s" calcMode="spline" keySplines="0.16 1 0.3 1"/></rect>`;
+    html += `<text x="${x + bw/2}" y="${H - 16}" fill="#6b6280" font-family="JetBrains Mono" font-size="10" text-anchor="middle">W${i+1}</text>`;
+  });
+  svg.innerHTML = html;
+}
+
+function drawMasteryChart() {
+  const svg = document.getElementById('chart-mastery');
+  const W = svg.clientWidth || 600, H = 280;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const padL = 48, padR = 22, padT = 28, padB = 40;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const phases = CURRICULUM.map(p => p.id);
+  const colors = { P1:'#e8b85a', P2:'#c79bd9', P3:'#95c08a', P4:'#8fa6e0', P5:'#ec8a64' };
+  const data = phases.map(pid => {
+    const ratings = CURRICULUM.find(p => p.id === pid).lessons.map((_, i) => state.ratings[`${pid}-${i}`] || 0).filter(r => r > 0);
+    return ratings.length ? ratings.reduce((s, r) => s + r, 0) / ratings.length : 0;
+  });
+  let html = '<defs>';
+  Object.entries(colors).forEach(([p, c]) => {
+    html += `<linearGradient id="mg-${p}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c}" stop-opacity="1"/><stop offset="100%" stop-color="${c}" stop-opacity="0.5"/></linearGradient>`;
+  });
+  html += '</defs>';
+  [1,2,3,4,5].forEach(v => {
+    const y = padT + ch - (v / 5) * ch;
+    html += `<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="#2e2546" stroke-width="1"/>`;
+    html += `<text x="${padL - 12}" y="${y + 4}" fill="#6b6280" font-family="JetBrains Mono" font-size="10" text-anchor="end">${v}</text>`;
+  });
+  const bw = cw / phases.length * 0.55;
+  const gap = cw / phases.length * 0.45;
+  data.forEach((v, i) => {
+    const x = padL + i * (cw / phases.length) + gap / 2;
+    const h = (v / 5) * ch;
+    const y = padT + ch - h;
+    html += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="url(#mg-${phases[i]})" opacity="${v > 0 ? 1 : 0.2}" rx="2"><animate attributeName="height" from="0" to="${h}" dur="0.9s" fill="freeze" begin="${i * 0.08}s" calcMode="spline" keySplines="0.16 1 0.3 1"/><animate attributeName="y" from="${padT + ch}" to="${y}" dur="0.9s" fill="freeze" begin="${i * 0.08}s" calcMode="spline" keySplines="0.16 1 0.3 1"/></rect>`;
+    if (v > 0) html += `<text x="${x + bw/2}" y="${y - 10}" fill="#faf3e4" font-family="JetBrains Mono" font-size="12" text-anchor="middle" font-weight="500" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.4s" fill="freeze" begin="${0.6 + i * 0.08}s"/>${v.toFixed(1)}</text>`;
+    html += `<text x="${x + bw/2}" y="${H - 16}" fill="#a39880" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">${phases[i]}</text>`;
+  });
+  svg.innerHTML = html;
+}
+
+function drawAllocationChart() {
+  const svg = document.getElementById('chart-allocation');
+  const W = svg.clientWidth || 600, H = 280;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const phases = ['P1','P2','P3','P4','P5','CAP'];
+  const colors = { P1:'#e8b85a', P2:'#c79bd9', P3:'#95c08a', P4:'#8fa6e0', P5:'#ec8a64', CAP:'#e09abf' };
+  const totals = {};
+  phases.forEach(p => totals[p] = 0);
+  state.log.forEach(e => { if (totals[e.phase] !== undefined) totals[e.phase] += parseFloat(e.duration); });
+  const total = Object.values(totals).reduce((a,b) => a+b, 0);
+  let html = '';
+  if (total === 0) {
+    html = `<text x="${W/2}" y="${H/2}" fill="#6b6280" font-family="Fraunces" font-style="italic" font-size="16" text-anchor="middle">No hours logged yet</text>`;
+  } else {
+    const padL = 48, padR = 22, padT = 78, padB = 76;
+    const cw = W - padL - padR;
+    const barH = 60;
+    let xc = padL;
+    phases.forEach((p, i) => {
+      const w = (totals[p] / total) * cw;
+      if (w > 0) {
+        const startX = xc;
+        html += `<rect x="${startX}" y="${padT}" width="${w}" height="${barH}" fill="${colors[p]}" rx="2" opacity="0"><animate attributeName="width" from="0" to="${w}" dur="0.8s" fill="freeze" begin="${i * 0.1}s" calcMode="spline" keySplines="0.16 1 0.3 1"/><animate attributeName="opacity" from="0" to="1" dur="0.4s" fill="freeze" begin="${i * 0.1}s"/></rect>`;
+        if (w > 44) html += `<text x="${startX + w/2}" y="${padT + barH/2 + 5}" fill="#0a0612" font-family="JetBrains Mono" font-weight="700" font-size="11" text-anchor="middle" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="${0.8 + i * 0.1}s"/>${p}</text>`;
+        xc += w;
+      }
+    });
+    let lx = padL;
+    phases.forEach((p, i) => {
+      if (totals[p] > 0) {
+        html += `<rect x="${lx}" y="${padT + barH + 24}" width="12" height="12" fill="${colors[p]}" rx="2" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.4s" fill="freeze" begin="${1 + i * 0.05}s"/></rect>`;
+        html += `<text x="${lx + 20}" y="${padT + barH + 35}" fill="#d8ccb8" font-family="Inter" font-size="11.5" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.4s" fill="freeze" begin="${1 + i * 0.05}s"/>${p} · ${totals[p].toFixed(1)}h</text>`;
+        lx += 96;
+      }
+    });
+    html += `<text x="${padL}" y="${padT - 18}" fill="#a39880" font-family="Inter" font-size="11" letter-spacing="2.8" font-weight="600">TOTAL · ${total.toFixed(1)}H</text>`;
+  }
+  svg.innerHTML = html;
+}
+
+function drawHeatmap() {
+  const target = document.getElementById('heatmap');
+  const today = new Date();
+  const byDay = {};
+  state.log.forEach(e => { byDay[e.date] = (byDay[e.date] || 0) + parseFloat(e.duration); });
+  const days = [];
+  const startDay = new Date(today);
+  startDay.setDate(startDay.getDate() - 83);
+  for (let i = 0; i < 84; i++) {
+    const d = new Date(startDay.getTime() + i * 86400000);
+    const key = d.toISOString().slice(0, 10);
+    const h = byDay[key] || 0;
+    let level = 0;
+    if (h > 0 && h < 1) level = 1;
+    else if (h >= 1 && h < 2) level = 2;
+    else if (h >= 2 && h < 3) level = 3;
+    else if (h >= 3) level = 4;
+    days.push({ d: key, h, level, label: d.toLocaleDateString('en-GB', { weekday: 'short', day:'2-digit', month:'short' }) });
+  }
+  target.innerHTML = days.map((d, i) => `<div class="heat-cell" data-l="${d.level}" style="opacity: 0; animation: fadeUp 0.4s ${i * 0.008}s ease forwards;"><div class="tip">${d.label} · ${d.h.toFixed(1)}h</div></div>`).join('');
+}
+
+function renderJournal() {
+  const grid = document.getElementById('journal-grid');
+  const phases = [...CURRICULUM, { id: 'CAP', num: '06', title: 'Capstone Reflection', sub: 'Stitching it all together' }];
+  const wordCount = (s) => (s || '').trim().split(/\s+/).filter(Boolean).length;
+  let activeId = phases[0].id;
+  function sideHTML() {
+    return phases.map((p) => {
+      const text = state.journal[p.id] || '';
+      const wc = wordCount(text);
+      return `<div class="journal-tab ${p.id === activeId ? 'active' : ''}" data-id="${p.id}"><div class="jp">PHASE ${p.num}</div><div class="jt">${p.title}</div><div class="jw">${wc} word${wc === 1 ? '' : 's'}</div></div>`;
+    }).join('');
+  }
+  function contentHTML() {
+    const p = phases.find(x => x.id === activeId);
+    const text = state.journal[p.id] || '';
+    const prompt = JOURNAL_PROMPTS[p.id] || '';
+    return `<h3>${p.title}</h3><div class="meta">Phase ${p.num} · ${p.sub || ''}</div>${prompt ? `<div class="prompt">${prompt}</div>` : ''}<textarea id="j-text" placeholder="Write freely. Half a page is enough.">${text}</textarea><div class="journal-actions"><button class="btn-primary" id="j-save">Save entry</button><span class="saved" id="j-saved"></span></div>`;
+  }
+  function paint() {
+    grid.innerHTML = `<div class="journal-side">${sideHTML()}</div><div class="journal-content">${contentHTML()}</div>`;
+    grid.querySelectorAll('.journal-tab').forEach(t => { t.addEventListener('click', () => { activeId = t.dataset.id; paint(); }); });
+    document.getElementById('j-save').addEventListener('click', async () => {
+      const txt = document.getElementById('j-text').value;
+      state.journal[activeId] = txt;
+      await saveState('journal');
+      const sv = document.getElementById('j-saved');
+      sv.textContent = '✓ saved ' + new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+      sv.classList.add('visible');
+      setTimeout(() => sv.classList.remove('visible'), 3000);
+      grid.querySelector('.journal-side').innerHTML = sideHTML();
+      grid.querySelectorAll('.journal-tab').forEach(t => { t.addEventListener('click', () => { activeId = t.dataset.id; paint(); }); });
+    });
+  }
+  paint();
+}
+
+document.getElementById('art-save').addEventListener('click', async () => {
+  const type = document.getElementById('art-type').value;
+  const phase = document.getElementById('art-phase').value;
+  const title = document.getElementById('art-title').value.trim();
+  const link = document.getElementById('art-link').value.trim();
+  if (!title) { alert('Title is required.'); return; }
+  state.artifacts.unshift({ id: 'art_' + Date.now(), type, phase, title, link, date: new Date().toISOString().slice(0, 10) });
+  await saveState('artifacts');
+  document.getElementById('art-title').value = '';
+  document.getElementById('art-link').value = '';
+  renderArtifacts();
+});
+
+function renderArtifacts() {
+  const grid = document.getElementById('art-grid');
+  document.getElementById('art-count').textContent = `/ ${state.artifacts.length} item${state.artifacts.length === 1 ? '' : 's'}`;
+  if (!state.artifacts.length) { grid.innerHTML = '<div class="empty-state" style="grid-column: span 2;">No artifacts yet. Add your first SQL query, brief or notebook above.</div>'; return; }
+  const typeLabel = { sql: 'SQL', python: 'Python', brief: 'Brief', deck: 'Deck' };
+  grid.innerHTML = state.artifacts.map((a, i) => `<div class="artifact-card ${a.type}" style="opacity: 0; animation: fadeUp 0.5s ${i * 0.06}s cubic-bezier(0.16, 1, 0.3, 1) forwards;"><div class="artifact-head"><div class="artifact-type">${typeLabel[a.type]}</div><button class="artifact-del" data-id="${a.id}">×</button></div><div class="artifact-title">${a.title}</div><div class="artifact-meta">${a.phase} · added ${new Date(a.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</div>${a.link ? `<a class="artifact-link" href="${a.link}" target="_blank" rel="noopener">${a.link}</a>` : '<div style="font-size:12px; color:var(--ink-4); font-style:italic;">No link attached</div>'}</div>`).join('');
+  grid.querySelectorAll('.artifact-del').forEach(b => {
+    b.addEventListener('click', async () => {
+      if (!confirm('Remove this artifact?')) return;
+      state.artifacts = state.artifacts.filter(x => x.id !== b.dataset.id);
+      await saveState('artifacts');
+      renderArtifacts();
+    });
+  });
+}
+
+function riceScore(r, i, c, e) { return ((r * i * c) / e); }
+
+document.getElementById('rice-save').addEventListener('click', async () => {
+  const name = document.getElementById('rice-name').value.trim();
+  const reach = parseFloat(document.getElementById('rice-reach').value);
+  const impact = parseFloat(document.getElementById('rice-impact').value);
+  const conf = parseFloat(document.getElementById('rice-conf').value);
+  const effort = parseFloat(document.getElementById('rice-effort').value);
+  const note = document.getElementById('rice-note').value.trim();
+  if (!name || isNaN(reach) || isNaN(effort) || effort <= 0) { alert('Please fill name, reach, and a non-zero effort.'); return; }
+  const score = riceScore(reach, impact, conf, effort);
+  state.rice.push({ id: 'rc_' + Date.now(), name, reach, impact, conf, effort, note, score });
+  await saveState('rice');
+  ['rice-name','rice-reach','rice-effort','rice-note'].forEach(id => document.getElementById(id).value = '');
+  renderRice();
+});
+
+document.getElementById('rice-seed').addEventListener('click', async () => {
+  if (state.rice.length > 0 && !confirm('This will add 5 sample campaigns. Continue?')) return;
+  const samples = [
+    { name: 'Eid-Al-Adha basket builder', reach: 85000, impact: 3, conf: 0.8, effort: 4, note: 'Saudi families · sacrificial meat + sides bundle' },
+    { name: 'Ramadan iftar weekly bundle', reach: 120000, impact: 3, conf: 1.0, effort: 5, note: 'UAE expats · curated 7-day weekly drop' },
+    { name: 'Back-to-school KSA stationery', reach: 45000, impact: 2, conf: 0.8, effort: 3, note: 'August window · families with kids 6-15' },
+    { name: 'Premium chocolate gifting', reach: 18000, impact: 2, conf: 0.5, effort: 2, note: 'High-CLV cohort · personalised offers' },
+    { name: 'Lapsed loyalty win-back', reach: 32000, impact: 1, conf: 0.8, effort: 1.5, note: 'lhrdate IS NULL · 90-day no-purchase' },
+  ];
+  samples.forEach(s => { state.rice.push({ id: 'rc_' + Date.now() + Math.random(), ...s, score: riceScore(s.reach, s.impact, s.conf, s.effort) }); });
+  await saveState('rice');
+  renderRice();
+});
+
+function renderRice() {
+  const target = document.getElementById('rice-rows');
+  document.getElementById('rice-count').textContent = `/ ${state.rice.length} campaign${state.rice.length === 1 ? '' : 's'}`;
+  if (!state.rice.length) { target.innerHTML = '<div class="empty-state" style="grid-column: span 7;">No campaigns scored yet. Add one above or load samples.</div>'; return; }
+  const sorted = [...state.rice].sort((a, b) => b.score - a.score);
+  const max = sorted[0].score;
+  target.innerHTML = sorted.map((r, i) => {
+    const cls = r.score >= max * 0.7 ? 'high' : r.score >= max * 0.35 ? 'med' : 'low';
+    const impactLabel = { 3: 'Massive', 2: 'High', 1: 'Med', 0.5: 'Low', 0.25: 'Min' }[r.impact] || r.impact;
+    return `<div class="pf-row" style="animation-delay: ${i * 0.05}s"><div class="pf-name">${r.name}${r.note ? `<span class="sub">${r.note}</span>` : ''}</div><div class="pf-num">${r.reach.toLocaleString()}</div><div class="pf-num">${impactLabel}</div><div class="pf-num">${(r.conf * 100).toFixed(0)}%</div><div class="pf-num">${r.effort}w</div><div class="pf-score ${cls}">${r.score >= 1000 ? (r.score/1000).toFixed(1) + 'k' : r.score.toFixed(0)}</div><button class="e-del" data-id="${r.id}" style="background:transparent; border:0; color: var(--ink-4); cursor:pointer; font-size:20px; transition: all 0.3s;">×</button></div>`;
+  }).join('');
+  target.querySelectorAll('.e-del').forEach(b => {
+    b.addEventListener('mouseenter', () => { b.style.color = 'var(--terra)'; b.style.transform = 'rotate(90deg)'; });
+    b.addEventListener('mouseleave', () => { b.style.color = 'var(--ink-4)'; b.style.transform = 'rotate(0)'; });
+    b.addEventListener('click', async () => {
+      if (!confirm('Remove this campaign?')) return;
+      state.rice = state.rice.filter(x => x.id !== b.dataset.id);
+      await saveState('rice');
+      renderRice();
+    });
+  });
+}
+
+(async function init() {
+  await loadState();
+  updateClock();
+  animateHeroTitle();
+  renderPhases('phases-overview');
+  renderPhases('phases-full');
+  renderOverview();
+  renderScheduleMap();
+  renderLog();
+  renderJournal();
+  renderArtifacts();
+  renderRice();
+  setTimeout(moveNavIndicator, 100);
+  window.addEventListener('resize', moveNavIndicator);
+})();
+</script>
+</body>
+</html>
